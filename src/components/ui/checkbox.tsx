@@ -34,23 +34,23 @@ function Checkbox({ label, description, disabled, className, ...props }: Checkbo
             "not-data-disabled:data-unchecked:group-hover/checkbox:border-on-surface",
             // Checked and indeterminate are the two states without `data-unchecked`.
             "not-data-disabled:not-data-unchecked:group-hover/checkbox:after:absolute not-data-disabled:not-data-unchecked:group-hover/checkbox:after:-inset-[3px] not-data-disabled:not-data-unchecked:group-hover/checkbox:after:rounded-[7px] not-data-disabled:not-data-unchecked:group-hover/checkbox:after:border-2 not-data-disabled:not-data-unchecked:group-hover/checkbox:after:border-primary-container",
-            // Figma dims only the box, not the label.
             "data-disabled:pointer-events-none data-disabled:opacity-60 data-disabled:data-unchecked:bg-surface-container-low",
           )}
           {...props}
         >
           <CheckboxPrimitive.Indicator
             data-slot="checkbox-indicator"
-            className="flex"
+            // Figma dims the check mark 0.6 on top of the box's own 0.6. The dash is not dimmed again.
+            className="flex data-checked:data-disabled:opacity-60"
             render={(indicatorProps, state) => (
               <span {...indicatorProps}>{state.indeterminate ? <DashIcon /> : <CheckIcon />}</span>
             )}
           />
         </CheckboxPrimitive.Root>
-        {label}
+        <span className="group-data-disabled/checkbox:opacity-60">{label}</span>
       </Field.Label>
       {description && (
-        <Field.Description className="pl-6 text-body-small text-on-surface-variant">{description}</Field.Description>
+        <Field.Description className="pl-6 text-body-small text-on-surface-variant data-disabled:opacity-60">{description}</Field.Description>
       )}
     </Field.Root>
   )
