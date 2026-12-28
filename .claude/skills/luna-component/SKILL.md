@@ -1,0 +1,75 @@
+---
+name: luna-component
+description: Build a luna-ui component from the Luna Figma file. Use when the user says "start on <Component>", "build <Component>", "next component", or asks to add or change a component in luna-ui.
+---
+
+# Build a luna-ui component
+
+Figma wins over the code. Read `CLAUDE.md` and `GLOSSARY.md` first for the settled decisions. Work in this order, and do not skip the scope questions.
+
+## 1. Get the spec (cheap, do not use a sub-agent for this)
+
+```bash
+pnpm spec <page>            # by name ("Buttons") or node id; the page is in src/showcase/registry.ts
+pnpm spec --list            # all pages
+```
+
+It writes `.figma-specs/<page>.md`. Read that file with Read, in parts if it is long. Options: `--only <set>`, `--variant "Size=Small"` (full trees), `--raw`, `--internal`, `--public-only`.
+
+How to read it:
+- `VAR[token]` is a bound token. Its light and dark values are in the table at the end. Cached colors are unreliable, so trust the token.
+- `(unbound)` is a literal value with no token.
+- `⚠` means a text node stores numbers that disagree with its text style. Trust the style.
+- Each set shows one base variant in full, then each other combination as a diff, then each State as a diff of its own combination.
+- Only `L2-` sets are public. `_` sets are internal, `.` sets are hidden or legacy. Internal state groups (like `_Field`) still matter, because public components can be built from them.
+- The page's documentation text is at the end. Figma's docs sometimes contradict its tokens (for example a width range). Tokens win; record the contradiction in the registry notes.
+
+If the script misses something, extend `scripts/lib/figma-tree.mts`; do not start a fresh extraction.
+
+## 2. Ask the scope questions (one round, with recommended answers)
+
+Use the numbered format from the grilling skill. Always cover:
+- Which Figma sets belong in this one component (one component per family, with `variant`). Which are separate components or left for later.
+- Sizes: use Figma's names and values. Include a size that exists in the file even if the docs omit it.
+- What is left out for now, and why (brand assets, things that need components not built yet).
+- Who owns labels, messages and icons.
+- Any state Figma designs for only some variants (for example Loading), and whether the prop is allowed elsewhere.
+
+Wait for the answers before writing code.
+
+## 3. Build
+
+Files:
+- `src/components/ui/<name>.tsx` and `<name>.test.tsx`
+- `src/showcase/previews/<name>.tsx`, registered in `src/showcase/previews.tsx`
+- Update the registry entry in `src/showcase/registry.ts`: real `figmaSets`, `notes` (every difference from Figma and every ambiguity), `status: "built"`
+
+Conventions:
+- Base UI primitives (`@base-ui/react`). Check `node_modules/@base-ui/react/docs/react/components/<name>.md` for the API. Prefer `Field` for form controls so labels and messages are wired for accessibility.
+- `cva` for variants. A `variant` prop for Figma's "Type". `size` uses Figma's values. Hover, Pressed, Focus and Disabled are CSS or ARIA states, not props.
+- Semantic tokens only, never Primitives. Use Luna's named spacing (`px-xsmall`, `gap-xxsmall`), radius (`rounded-xs|sm|md|lg` = `corner/*`) and type (`text-label-large`). Check a token exists with `grep -- "--color-x" src/styles/tokens.css`.
+- Set `data-slot`, `data-variant` and `data-size`. Merge `className` through `cn`.
+- Consumers import luna-ui components, never primitives.
+
+## 4. Pitfalls we already hit
+
+- Never write `outline-none` next to `focus-visible:outline-2`. In Tailwind v4 it sets `--tw-outline-style: none` and the ring disappears. Use `focus-visible:outline-solid`.
+- Write class names in full. Tailwind cannot see classes built from template strings.
+- Do not put `antialiased` on `<html>`. It makes text on macOS thinner than Figma.
+- Hover and pressed overlays on a filled button are a second translucent fill. Paint them as `bg-[linear-gradient(var(--color-x),var(--color-x))]` over the base color.
+- Focus rings differ per component. Button is 2px outside with a 2px gap. Input is a 3px inside border. Read the spec for each one.
+- When awaiting `params` in a page, do it below a `<Suspense>` boundary.
+- Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`.
+- Testing Library cleanup is registered in `vitest.setup.ts`. Test behavior and accessibility (name, description, `aria-*`), not class names.
+
+## 5. Verify
+
+```bash
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+```
+
+Then confirm Tailwind generated every class the component uses by searching `.next/static/chunks/*.css`. State-prefixed classes appear escaped, for example `.group-data-focused\/field\:border-primary`.
+
+## 6. Report
+
+Give the user: the API with examples, where it differs from Figma, what to check on screen (they compare against Figma by hand), and the git commands. The user commits themselves, so do not run `git commit`.

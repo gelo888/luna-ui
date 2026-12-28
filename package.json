@@ -10,7 +10,8 @@
     "tokens": "node scripts/extract-tokens.mts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "spec": "node scripts/spec.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

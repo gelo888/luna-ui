@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Design source (58 MB), not versioned
 *.fig
+
+# Generated Figma specs (pnpm spec)
+.figma-specs/

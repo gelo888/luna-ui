@@ -18,6 +18,7 @@ React/Next.js implementation of Luna (Fusion), the design system in `🌘 Luna F
 ## Commands
 
 - `pnpm tokens`: regenerate `src/styles/tokens.css` from the `.fig` file. Never hand-edit that file.
+- `pnpm spec <page>`: write a compact Figma spec for a page to `.figma-specs/` (git-ignored). Use it, not a sub-agent, to read component specs. `pnpm spec --list` shows the pages. To build a component, use the `luna-component` skill (`.claude/skills/luna-component/`).
 - `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test`.
 
 The `.fig` file is git-ignored (58 MB). It is the design source and must be in the repo root for `pnpm tokens`.
@@ -31,8 +32,8 @@ The `.fig` file is git-ignored (58 MB). It is the design source and must be in t
 
 ## Known gaps and next steps
 
-- Built: Button (needs your visual comparison against Figma). The other 11 are `planned` in the registry.
-- Several Figma variant values in the registry are empty and must be read from Figma before building each component. For Button, the spec was extracted from the `.fig` file by decoding the node tree and following variable bindings; reuse that approach.
+- Built: Button, Badge, Input (the user compares each against Figma by hand). The other 9 are `planned` in the registry.
+- Several Figma variant values in the registry are empty and must be read from Figma before building each component; `pnpm spec` gives them.
 - Components list where they differ from Figma in `notes` in `src/showcase/registry.ts`, shown on each Showcase page.
 - Each component gets a hand-written Showcase page: live example per variant, a link to its Figma page, and a manual comparison against Figma.
 - Before the npm package: drop the `shadcn` runtime dependency (`shadcn/tailwind.css` import), and keep the `cn` dependency in mind.
