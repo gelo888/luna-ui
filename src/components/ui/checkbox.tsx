@@ -33,11 +33,11 @@ function Checkbox({ label, description, disabled, className, ...props }: Checkbo
             // Figma has no Focus variant, so this is Button's ring.
             "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary",
             // Hover thickens the stroke. A filled box also gets Figma's halo: a 2px ring 1px outside it
-            // (`-inset-[5px]`: 3px outside the 2px hover border, since insets count from the padding box).
+            // (`-inset-1.25`: 3px outside the 2px hover border, since insets count from the padding box).
             "not-data-disabled:group-hover/control:border-2",
             "not-data-disabled:data-unchecked:group-hover/control:border-on-surface",
             // Checked and indeterminate are the two states without `data-unchecked`.
-            "not-data-disabled:not-data-unchecked:group-hover/control:after:absolute not-data-disabled:not-data-unchecked:group-hover/control:after:-inset-[5px] not-data-disabled:not-data-unchecked:group-hover/control:after:rounded-[7px] not-data-disabled:not-data-unchecked:group-hover/control:after:border-2 not-data-disabled:not-data-unchecked:group-hover/control:after:border-primary-container",
+            "not-data-disabled:not-data-unchecked:group-hover/control:after:absolute not-data-disabled:not-data-unchecked:group-hover/control:after:-inset-1.25 not-data-disabled:not-data-unchecked:group-hover/control:after:rounded-[7px] not-data-disabled:not-data-unchecked:group-hover/control:after:border-2 not-data-disabled:not-data-unchecked:group-hover/control:after:border-primary-container",
             "data-disabled:pointer-events-none data-disabled:opacity-60 data-disabled:data-unchecked:bg-surface-container-low",
           )}
           {...props}
