@@ -37,10 +37,11 @@ The `.fig` file is git-ignored (58 MB). It is the design source and must be in t
 - **Button:** variants primary, secondary, tertiary, destructive, icon; sizes `default` and `small`; `dropdown` prop; a leading icon is a child. `loading` is only accepted on primary and destructive.
 - **Badge:** one component for Figma's Semantic and Feature Preview sets (9 variants), sizes `default`, `small`, `extra-small`, uppercase through CSS, read-only `<span>`. Left for later: Count, Tenant Type, Status and Severity indicators, the Sophos AI icon.
 - **Input:** `label` is required and floats; helper text, error and success are props (built on Base UI `Field`); no separate Field wrapper. Left for later: Count input, Password, Search, Text area, the small 32px field, the helper icon (needs Tooltip), the clear button.
+- **Checkbox:** `label` is required and `description` is optional, both props (built on Base UI `Field`); `indeterminate` is a boolean prop; no `variant` or `size`. Text follows Figma's stored numbers (label/large, body/small), not the stale style ids. Focus is Button's ring because Figma has no Focus variant. Left for later: the info icon (needs Tooltip) and checkbox groups.
 
 ## Open items
 
-- The user compares each built component against Figma by hand. Confirmed so far: Button (focus ring and label weight), Badge and Input. Each new component needs the same check.
+- The user compares each built component against Figma by hand. Confirmed so far: Button (focus ring and label weight), Badge and Input. Checkbox is built but not yet checked (focus ring, halo position, label and description type). Each new component needs the same check.
 - Input reserves no space for messages, while Figma does; ask whether to reserve it.
 - Tailwind's default type scale (`text-sm`) is still available; Luna's styles are `text-body-medium` and so on.
 - Before the npm package: drop the `shadcn` runtime dependency (the `shadcn/tailwind.css` import), and keep the `cn` dependency in mind.

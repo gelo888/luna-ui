@@ -282,7 +282,7 @@ const doc = [
   "",
   `Sets: ${sets.map((s) => `${s.name} (${s.visibility}${s.variants.length > 1 ? `, ${s.variants.length}` : ""})`).join(", ") || "none found"}`,
   "",
-  "Reading notes: `VAR[token]` is a bound token (values are in the table at the end; cached colors in the file are unreliable). `(unbound)` is a literal. `⚠` marks text nodes whose stored numbers disagree with their text style. Hidden nodes are shown but not expanded.",
+  "Reading notes: `VAR[token]` is a bound token (values are in the table at the end; cached colors in the file are unreliable). `(unbound)` is a literal. `⚠` marks text nodes whose stored numbers disagree with their text style. `HIDDEN` with `props{VISIBLE→Name}` is switched by that boolean component property and is expanded (check the property's default); other hidden nodes are shown but not expanded.",
   "",
   ...body,
   ...tokenTable(ix),

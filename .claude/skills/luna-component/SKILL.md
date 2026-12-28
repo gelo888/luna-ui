@@ -19,7 +19,8 @@ It writes `.figma-specs/<page>.md`. Read that file with Read, in parts if it is 
 How to read it:
 - `VAR[token]` is a bound token. Its light and dark values are in the table at the end. Cached colors are unreliable, so trust the token.
 - `(unbound)` is a literal value with no token.
-- `⚠` means a text node stores numbers that disagree with its text style. Trust the style.
+- `⚠` means a text node stores numbers that disagree with its text style. Usually trust the style, but check first: if the stored numbers match another Luna text style exactly (Checkbox's label stores label/large, its description body/small), the style id is probably stale. Then make it a scope question, do not decide alone.
+- `HIDDEN` plus `props{VISIBLE→Label}` is a node switched by a boolean component property. It is expanded, so its text styles and spacing are visible. Check the property's default in "Component properties", because the variant itself is drawn with the toggle off.
 - Each set shows one base variant in full, then each other combination as a diff, then each State as a diff of its own combination.
 - Only `L2-` sets are public. `_` sets are internal, `.` sets are hidden or legacy. Internal state groups (like `_Field`) still matter, because public components can be built from them.
 - The page's documentation text is at the end. Figma's docs sometimes contradict its tokens (for example a width range). Tokens win; record the contradiction in the registry notes.
@@ -58,6 +59,10 @@ Conventions:
 - Do not put `antialiased` on `<html>`. It makes text on macOS thinner than Figma.
 - Hover and pressed overlays on a filled button are a second translucent fill. Paint them as `bg-[linear-gradient(var(--color-x),var(--color-x))]` over the base color.
 - Focus rings differ per component. Button is 2px outside with a 2px gap. Input is a 3px inside border. Read the spec for each one.
+- Form controls: `Field.Root` > `Field.Label` wrapping the Base UI control and the label text, then `Field.Description`. Make the label a Tailwind `group` so hovering the label drives the control's hover style.
+- Base UI Checkbox: indeterminate is a boolean `indeterminate` prop, not `checked="indeterminate"`. An indeterminate box has `data-indeterminate` and neither `data-checked` nor `data-unchecked`. Probe the attributes of each state before writing the selectors.
+- `not-data-disabled:` and `not-data-unchecked:` work in Tailwind v4 and stack with `group-hover/x:` and `after:`. An outside stroke on a Figma node (like Checkbox's halo) is an `after:` pseudo-element with `-inset-[n]`, a border and a radius that is the Figma radius plus the stroke.
+- `pnpm spec` does not print x/y of an `ABSOLUTE` node, so its position is a guess (Checkbox's halo was assumed centered). Say so in the registry notes.
 - When awaiting `params` in a page, do it below a `<Suspense>` boundary.
 - Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`.
 - Testing Library cleanup is registered in `vitest.setup.ts`. Test behavior and accessibility (name, description, `aria-*`), not class names.

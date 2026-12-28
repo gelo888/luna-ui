@@ -27,9 +27,16 @@ export function indexFigma(nodes: FigNode[]) {
   }
 
   // Component property definitions (visibility toggles, text and swap props) by id.
+  // A variant's own defs have no name; they point at the set's def through `parentPropDefId`.
   const propNames = new Map<string, string>()
   for (const n of nodes as Node[]) {
-    for (const def of n.componentPropDefs ?? []) if (def.id) propNames.set(keyOf(def.id), def.name)
+    for (const def of n.componentPropDefs ?? []) if (def.id && def.name) propNames.set(keyOf(def.id), def.name)
+  }
+  for (const n of nodes as Node[]) {
+    for (const def of n.componentPropDefs ?? []) {
+      const parent = def.parentPropDefId ? propNames.get(keyOf(def.parentPropDefId)) : undefined
+      if (def.id && parent) propNames.set(keyOf(def.id), parent)
+    }
   }
 
   return { nodes: nodes as Node[], byGuid, children, propNames, vars: indexVariables(nodes) }
@@ -142,7 +149,10 @@ export function effectiveTree(ix: FigmaIndex, variant: Node): Entry[] {
     const entry: Entry = { depth, key: displayKey, props }
     out.push(entry)
 
-    if (props.visible === false || depth >= MAX_DEPTH) return // hidden subtrees stay collapsed
+    // A node hidden inside the variant but switched by a boolean property (Label, Icon...) is
+    // part of the design: instances show it by default. Only nodes with no toggle stay collapsed.
+    const toggled = (props.componentPropRefs ?? []).some((r: Node) => r.componentPropNodeField === "VISIBLE")
+    if ((props.visible === false && !toggled) || depth >= MAX_DEPTH) return
 
     const childSeen = new Map<string, number>()
     if (node.type === "INSTANCE") {
