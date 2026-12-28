@@ -21,10 +21,11 @@ At the end, tell me:
 ## State at the end of the last session
 
 - Built and committed: **Button**, **Badge**, **Input**, each with tests, a Showcase page and Figma notes.
-- Built and committed: **Checkbox**, checked in the browser. Its Disabled state was corrected after the commit to also dim the label and description (uncommitted).
-- Built, not yet compared with Figma by hand: **Radio** (`RadioGroup` plus `Radio`, same props as Checkbox) and **Switch** (same props, plus Pressed).
+- Built and committed: **Checkbox**, checked in the browser, with the Disabled state dimming the label and description as Figma does.
+- Built and committed, checked in the browser: **Radio** and **Switch**. Switch's thumb slide and eased track are luna-ui's own motion.
+- Built, not yet compared with Figma by hand: **Card** (added on request, outside the first slice of 12): `Card` with `variant` card or list-card, `interactive`, `selected`, `loading`, and `CardList` for drag-to-reorder. Stats card, Nested and Collapsed/Expanded are left for later.
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 85 tests, `pnpm build`.
+- All checks passed: typecheck, lint, 97 tests, `pnpm build`.
 - Still to build (6 of the first slice): Select, Tabs, Tooltip, Popover, Modal, Message.
 - Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
 

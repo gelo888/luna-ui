@@ -233,6 +233,38 @@ export const components: ShowcaseComponent[] = [
     figmaSets: [{ name: "Message", props: [state()] }],
     status: "planned",
   },
+
+  // Added after the first slice, on request.
+  {
+    slug: "card",
+    name: "Card",
+    figmaPage: "Cards",
+    figmaNodeId: "455363-2",
+    figmaSets: [
+      {
+        name: "L2-Card",
+        props: [
+          {
+            name: "State",
+            values: ["Default", "Hover", "Selected", "Nested", "Collapsed", "Expanded", "Loading", "Dragging"],
+          },
+          { name: "Variant", values: ["Card", "List card"] },
+        ],
+      },
+    ],
+    notes: [
+      "Not one of the first slice's 12 components: added on request. Built from the L2-Card set only. Its internal parts (`_Card Header`, `_Card Body`, `_Card Footer`, `_Card Trailing`, `_Card Media` and others) become props and slots. Figma's docs call the Stats card a third variant of Card, but it is a separate set (`L2-Stats_Card`, 13 variants) and is left for later.",
+      "One `Card` with props. Header: `title` (required; one line, truncates), `titleLink`, `description` (clamped to three lines), `media`, `leading`, `badge`, `trailing`, `tags`, `moveIcon`. Content: `children` (one or two bodies, 24px apart) and `divider`. Then `footer` (right-aligned). Figma lets a card go without a title; luna-ui requires one, as Figma's docs do.",
+      "`variant` is `card` or `list-card`. A list card is a header only and always interactive, and the types forbid `children`, `footer` and `divider` on it.",
+      "`interactive` makes the whole card one `role=\"button\"` (focusable; Enter and Space click it), and `selected` (interactive only) sets `aria-pressed` and draws Figma's 2px primary ring as the 1px border plus a 1px inset shadow. Figma's docs forbid other buttons or links inside an interactive card, which the component cannot enforce. A plain Card is a `div` and its title is the link (`titleLink` colors it; pass the anchor yourself).",
+      "Hover (fill surface-container-high-hover) only applies to interactive cards: Figma draws Hover on the plain Card too, but its docs only give hover to interactive ones. Dragging (fill surface-container-high) is the attribute `data-dragging`, which `CardList` sets while a card is dragged (set it yourself to use another drag-and-drop library). Figma has no Focus variant, so the ring is Button's.",
+      "Reordering: Figma's docs say a card with the move icon can be dragged to a new place. `CardList` owns that: cards with an `id` and `moveIcon` are draggable (native HTML5 drag and drop, no library), a 2px primary line shows where the card will land, and `onReorder(ids)` reports the new order, which you render. The keyboard moves the focused card with Alt and the up or down arrow, because Space and Enter already select an interactive card; the move is announced in a live region. Figma draws no drop indicator and no keyboard behavior, so the line, the arrow keys and the announcement are luna-ui's own. Native drag and drop does not work on touch screens. The 8px gap between the cards in a CardList is a guess; Figma gives no list spacing.",
+      "The rule under the header (a 1px bottom border; the spec had to be extended to show that the other sides are 0) appears only when there is content or a footer, as in Figma, where Rule is Off for the list card and the collapsed card.",
+      "Loading (`loading`): the title and bodies are replaced by skeleton bars (a 144x32 title bar and 288, 192 and 96px lines) with `aria-busy`, no footer and no rule. Figma's skeleton instances in the card override the fill with a hard-coded white gradient (#ffffff to #f8f9fb), which is almost invisible and has no dark mode. luna-ui uses the `_Skeleton` component's own definition instead: `color/surface/overlay/neutral-10` with a transparent to 10% to transparent highlight. The sweep animation (1.5s, off for reduced motion) is luna-ui's own, because Figma has no motion spec.",
+      "Left for later: Nested and Collapsed/Expanded (collapsible cards; need a chevron button and behavior), the Stats card, the footer's help icon on the left (needs Tooltip), Key-Value, Status Indicator and Tag, which the examples use as bodies and slots, a scrolling body, and the width rules beyond the 480px cap (320px is only the grid's minimum column).",
+    ],
+    status: "built",
+  },
 ]
 
 export function figmaPageUrl(component: ShowcaseComponent): string {

@@ -16,6 +16,18 @@
   --radius-lg: var(--corner-large);
   --radius-xl: var(--corner-extra-large);
   --radius-full: var(--corner-full);
+
+  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
+}
+
+/* A highlight sweeping left to right over a bar twice as wide as its box (Card's loading skeleton). */
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
 }
 
 @layer base {

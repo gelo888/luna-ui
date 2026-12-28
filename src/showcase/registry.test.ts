@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { components, figmaPageUrl, getComponent } from "./registry"
 
 describe("showcase registry", () => {
-  it("lists the 12 components of the first slice", () => {
+  it("lists the 12 components of the first slice, then the ones added later", () => {
     expect(components.map((c) => c.slug)).toEqual([
       "button",
       "badge",
@@ -17,6 +17,7 @@ describe("showcase registry", () => {
       "popover",
       "modal",
       "message",
+      "card",
     ])
   })
 
