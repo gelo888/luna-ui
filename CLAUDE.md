@@ -26,14 +26,22 @@ The `.fig` file is git-ignored (58 MB). It is the design source and must be in t
 ## Layout
 
 - `src/styles/tokens.css`: generated tokens. `src/app/globals.css`: hand-written mapping to Tailwind.
-- `src/components/ui/`: luna-ui components (the deliverable).
-- `src/showcase/`: the Showcase shell (registry, sidebar, Mode toggle). `src/app/`: Showcase pages.
-- `scripts/`: the `.fig` decoder and the token extractor.
+- `src/components/ui/`: luna-ui components (the deliverable), each with a `.test.tsx`.
+- `src/showcase/`: the Showcase shell (registry, previews, sidebar, Mode toggle). `src/app/`: Showcase pages.
+- `scripts/`: `lib/fig.mts` decodes the `.fig` file, `lib/variables.mts` reads tokens, `lib/figma-tree.mts` resolves variants, `extract-tokens.mts` is `pnpm tokens`, `spec.mts` is `pnpm spec`. They need Node 24.
+- `.claude/skills/luna-component/`: the build workflow for a component.
+- `docs/next-steps.md`: the plan for the next session.
 
-## Known gaps and next steps
+## Settled component decisions
 
-- Built: Button, Badge, Input (the user compares each against Figma by hand). The other 9 are `planned` in the registry.
-- Several Figma variant values in the registry are empty and must be read from Figma before building each component; `pnpm spec` gives them.
-- Components list where they differ from Figma in `notes` in `src/showcase/registry.ts`, shown on each Showcase page.
-- Each component gets a hand-written Showcase page: live example per variant, a link to its Figma page, and a manual comparison against Figma.
-- Before the npm package: drop the `shadcn` runtime dependency (`shadcn/tailwind.css` import), and keep the `cn` dependency in mind.
+- **Button:** variants primary, secondary, tertiary, destructive, icon; sizes `default` and `small`; `dropdown` prop; a leading icon is a child. `loading` is only accepted on primary and destructive.
+- **Badge:** one component for Figma's Semantic and Feature Preview sets (9 variants), sizes `default`, `small`, `extra-small`, uppercase through CSS, read-only `<span>`. Left for later: Count, Tenant Type, Status and Severity indicators, the Sophos AI icon.
+- **Input:** `label` is required and floats; helper text, error and success are props (built on Base UI `Field`); no separate Field wrapper. Left for later: Count input, Password, Search, Text area, the small 32px field, the helper icon (needs Tooltip), the clear button.
+
+## Open items
+
+- The user compares each built component against Figma by hand. Confirmed so far: the Button focus ring. Not yet confirmed: the Button label weight after removing `antialiased`, the Badge and Input appearance.
+- Input reserves no space for messages, while Figma does; ask whether to reserve it.
+- Tailwind's default type scale (`text-sm`) is still available; Luna's styles are `text-body-medium` and so on.
+- Before the npm package: drop the `shadcn` runtime dependency (the `shadcn/tailwind.css` import), and keep the `cn` dependency in mind.
+- Select's Figma page is a guess ("Dropdown"); it could also mean Pick list, Cascade select, Autocomplete or Menu. Ask before building.

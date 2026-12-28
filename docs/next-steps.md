@@ -1,0 +1,66 @@
+# Next steps for luna-ui
+
+Plan for the next session. `CLAUDE.md` loads automatically and holds the settled decisions, so this file only covers what to do next and what to check.
+
+## Paste this to start the session
+
+> Read `docs/next-steps.md`, then start on Checkbox with the `luna-component` skill. This is the first real use of `pnpm spec` and the skill, so tell me at the end how many tokens the spec step took and what was awkward about the workflow.
+
+## State at the end of the last session
+
+- Built and committed: **Button**, **Badge**, **Input**, each with tests, a Showcase page and Figma notes.
+- Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill.
+- All checks passed: typecheck, lint, 53 tests, `pnpm build`.
+- Still to build (9 of the first slice): Checkbox, Radio, Switch, Select, Tabs, Tooltip, Popover, Modal, Message.
+
+## 1. Try the new workflow on Checkbox
+
+This is a test of the script and the skill as much as a component. Run `/luna-component Checkbox` (or ask for it in words) and note:
+
+- Does `pnpm spec Checkbox` give enough to build from? It was checked while writing this plan: one set, about 118 lines, with `Condition` (Unchecked, Checked, Indeterminate), `State` (Default, Hover, Disabled) and a `Label` boolean property. It has no Focus variant, so read how focus is drawn elsewhere (Button's page, or ask) and do not assume.
+- How much of the spec file did you have to read? Read it in parts, not whole.
+- Did anything force a sub-agent or a raw `--variant` dump? If yes, extend `scripts/lib/figma-tree.mts` and say what was missing.
+- Did the skill's pitfalls list cover what went wrong? Add anything new to `.claude/skills/luna-component/SKILL.md` before finishing.
+
+Expected scope questions for Checkbox: whether the label is part of the component, how Indeterminate is exposed (`checked="indeterminate"` in Base UI), and whether the focus ring is Button's 2px offset ring or something else (read the spec; do not assume).
+
+## 2. Order for the rest of the first slice
+
+| # | Component | Figma page (node id) | Why this order |
+|---|---|---|---|
+| 1 | Checkbox | Checkbox (461865-5566) | Starts the form-control family |
+| 2 | Radio | Radio (461865-5568) | Same shape as Checkbox, reuse its patterns |
+| 3 | Switch | Switch (460360-15103) | Same family; `Condition` is Off/On |
+| 4 | Tooltip | Tooltip (60962-849) | Input's helper icon and icon-only buttons need it |
+| 5 | Popover | Popover (454349-3) | Same overlay machinery as Tooltip |
+| 6 | Tabs | Tabs (61030-5052) | Independent |
+| 7 | Message | Messages (445432-640) | Also contains Validation Message and Toast; decide scope first |
+| 8 | Modal | Modal (449348-71) | Uses Button; `Modal_Confirmation` has a Destructive property |
+| 9 | Select | Dropdown (461865-5567) | Largest and least certain; do it last |
+
+Base UI has primitives for all of these (`checkbox`, `radio`, `switch`, `tooltip`, `popover`, `tabs`, `dialog` and `alert-dialog`, `select`). Check `node_modules/@base-ui/react/docs/react/components/` before building. For form controls, prefer `Field` so labels and messages are wired for accessibility, as Input does.
+
+Select: the page "Dropdown" (461865-5567) exists, but "Select" could also mean one of its neighbours: Pick list (448813-71), Cascade select (454253-71), Autocomplete (460360-15099) or Menu (455007-8723). Run `pnpm spec Dropdown` and ask which of them is meant before building.
+
+## 3. After each component
+
+- Run typecheck, lint, tests and `pnpm build`, and confirm Tailwind generated every class (the skill explains how).
+- Give the user the commit commands. The user commits themselves.
+- Add anything learned to the skill's pitfalls list.
+
+## 4. Small follow-ups
+
+Do these when they fit, not first:
+
+1. Ask the user to confirm on screen: the Button label weight (after removing `antialiased`), and how Badge and Input look in Light and Dark.
+2. Input: decide whether to reserve space for messages, as Figma does.
+3. Once Tooltip exists, add Input's helper icon.
+4. Registry formatting: the Input, Select, Tabs and Tooltip entries in `src/showcase/registry.ts` have awkward line breaks. A Prettier config would fix it.
+
+## 5. After the first slice
+
+- Components deliberately left out so far: Badge Count, Badge Tenant Type, Status and Severity indicators, Input's Count, Password, Search and Text area variants, and `_Field-Small`.
+- Remove the `shadcn` runtime dependency (`shadcn/tailwind.css` import) and decide how to ship luna-ui: an npm package, a registry, or both.
+- Decide whether luna-ui becomes public. Until then treat it as internal to Sophos and keep brand assets (like the Sophos AI icon) in a separate layer.
+- Replace Lucide with Figma's Material-style icons where a component needs one Lucide lacks.
+- Add `GLOSSARY.md` terms as new ones come up, and an ADR only for hard-to-reverse choices.
