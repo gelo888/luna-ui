@@ -27,6 +27,8 @@ How to read it:
 
 After you change the script, regenerate the spec and re-read all of it, not only the part you fixed. Checkbox's Disabled diffs were read before the toggled label was expanded, and the missing label dimming then went into a scope question as fact.
 
+A page with many sets can be huge: the whole Cards page is 328 KB. Run `pnpm spec <page> --only <set>` for the public set first (`--only L2-Card` is 660 lines), and read the sizes the script prints before opening the file. A removed subtree is one line (`- root/Content#0 (and 47 nodes below it)`), `sides(T0 R0 B1 L0)` means the stroke is on some sides only, and a gradient fill prints its stops. Figma docs call some sets "variants" of another set (Stats card is a variant of Card in the docs but its own set): ask which to build.
+
 If the script misses something, extend `scripts/lib/figma-tree.mts`; do not start a fresh extraction.
 
 ## 2. Ask the scope questions (one round, with recommended answers)
@@ -67,6 +69,8 @@ Conventions:
 - Tailwind v4 only generates spacing utilities for multiples of 0.25, and drops the rest without any error: `-inset-1.125` or `left-0.375` produce no CSS. Use `-inset-[4.5px]` for those. A canonical-class warning is only right when the number is a multiple of 0.25 (`-inset-[5px]` -> `-inset-1.25`). Always confirm the class in `.next/static/chunks/*.css`.
 - To thicken a stroke on hover without moving what is inside, keep the border at its width and add `shadow-[inset_0_0_0_0.5px_var(--color-x)]`, as Input does.
 - An overlay (Figma's `state-layer`) that must also cover a thumb or icon is an `after:` pseudo-element with a translucent `bg-*`; the `bg-[linear-gradient(...)]` trick only covers the element's own background. In the built CSS, `group-hover` rules come before `group-active`, so pressed overrides hover.
+- A component whose own states are not the same as a skeleton's: Figma's skeleton instances can override the fill with a hard-coded gradient. Compare with the component the instance comes from (`_Skeleton`) and use its token-bound definition if the override has no dark mode.
+- A whole-card button is `div role="button" tabIndex={0} aria-pressed`, with Enter and Space handled only when `event.target === event.currentTarget`, so keys inside it still work. In tests, `userEvent.type` clicks first, and the click bubbles to the card.
 - Radio groups: `Field.Root` > Base UI `RadioGroup`, and each radio is a `Field.Item` (not a `Field.Root`) with its `Field.Label` and `Field.Description`. The label and description get `data-disabled` from the field, so `group-data-disabled/x:` and `data-disabled:` work for dimming them.
 - Base UI Checkbox: indeterminate is a boolean `indeterminate` prop, not `checked="indeterminate"`. An indeterminate box has `data-indeterminate` and neither `data-checked` nor `data-unchecked`. Probe the attributes of each state before writing the selectors.
 - `not-data-disabled:` and `not-data-unchecked:` work in Tailwind v4 and stack with `group-hover/x:` and `after:`. An outside stroke on a Figma node (like Checkbox's halo) is an `after:` pseudo-element with `-inset-[n]`, a border and a radius that is the Figma radius plus the stroke.

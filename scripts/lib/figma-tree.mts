@@ -209,6 +209,10 @@ export function describer(ix: FigmaIndex, used: TokenUse) {
   const paints = (list: Node[] | undefined): string[] =>
     (list ?? []).map((p) => {
       if (p.visible === false) return `(hidden ${p.type})`
+      if (p.type.startsWith("GRADIENT") && p.stops?.length) {
+        const stops = p.stops.map((s: Node) => `${toHex(s.color)}@${fmt(s.position * 100)}%`).join(", ")
+        return `${p.type}(${stops})`
+      }
       if (p.type !== "SOLID") return p.type
       // A bound paint's own opacity is a cached copy of the token's alpha, so it is not shown.
       const bound = p.colorVar ? aliasName(p.colorVar) : undefined
@@ -273,6 +277,10 @@ export function describer(ix: FigmaIndex, used: TokenUse) {
     if (fills.length) d.push(`fill=${fills.join(" + ")}`)
     const strokes = paints(p.strokePaints)
     if (strokes.length && p.strokeWeight) d.push(`stroke=${strokes.join(" + ")} w=${fmt(p.strokeWeight)} ${String(p.strokeAlign ?? "").toLowerCase()}`)
+    if (strokes.length && p.borderStrokeWeightsIndependent) {
+      const side = (name: string) => fmt(p[`border${name}Weight`] ?? 0)
+      d.push(`sides(T${side("Top")} R${side("Right")} B${side("Bottom")} L${side("Left")})`)
+    }
     for (const e of p.effects ?? []) {
       if (e.visible === false) continue
       d.push(`effect=${e.type} off=${e.offset ? `${e.offset.x},${e.offset.y}` : "-"} blur=${e.radius ?? "-"} spread=${e.spread ?? 0} ${e.color ? toHex(e.color) : ""}`)

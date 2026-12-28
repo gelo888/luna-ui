@@ -97,7 +97,13 @@ function diff(base: Line[], other: Line[]): string[] {
     if (!baseMap.has(k)) out.push(`+ ${k}: ${text}`)
     else if (baseMap.get(k) !== text) out.push(`~ ${k}: ${changes(baseMap.get(k)!, text)}`)
   }
-  for (const k of baseMap.keys()) if (!otherMap.has(k)) out.push(`- ${k}`)
+  // A removed subtree is one line: its top node and how many nodes below it went too.
+  const removed = [...baseMap.keys()].filter((k) => !otherMap.has(k))
+  for (const k of removed) {
+    if (removed.some((other) => k.startsWith(`${other}/`))) continue
+    const below = removed.filter((other) => other.startsWith(`${k}/`)).length
+    out.push(below ? `- ${k} (and ${below} nodes below it)` : `- ${k}`)
+  }
   return out
 }
 
