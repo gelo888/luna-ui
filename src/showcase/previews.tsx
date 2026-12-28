@@ -7,6 +7,7 @@ import { ContainerPreview } from "./previews/container"
 import { InputPreview } from "./previews/input"
 import { MenuPreview } from "./previews/menu"
 import { MessagePreview } from "./previews/message"
+import { ModalPreview } from "./previews/modal"
 import { PaginatorPreview } from "./previews/paginator"
 import { PopoverPreview } from "./previews/popover"
 import { RadioPreview } from "./previews/radio"
@@ -26,6 +27,7 @@ export const previews: Record<string, React.ComponentType> = {
   input: InputPreview,
   menu: MenuPreview,
   message: MessagePreview,
+  modal: ModalPreview,
   paginator: PaginatorPreview,
   popover: PopoverPreview,
   radio: RadioPreview,
