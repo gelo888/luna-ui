@@ -18,6 +18,7 @@ describe("showcase registry", () => {
       "modal",
       "message",
       "card",
+      "container",
     ])
   })
 

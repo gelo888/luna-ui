@@ -280,6 +280,32 @@ export const components: ShowcaseComponent[] = [
     ],
     status: "built",
   },
+  {
+    slug: "container",
+    name: "Container",
+    figmaPage: "Container",
+    figmaNodeId: "60814-1097",
+    figmaSets: [
+      {
+        name: "L2-Container",
+        props: [
+          { name: "Type", values: ["filled", "surface"] },
+          { name: "Nested", values: ["False", "True"] },
+          { name: "Collapsed", values: ["False", "True"] },
+        ],
+      },
+    ],
+    notes: [
+      "Not one of the first slice's 12 components: added on request, after Card. One set with eight variants. Type is `variant` (`filled` by default, or `surface`). Nested and Collapsed are not variant props: a container inside another is nested on its own (React context, any depth), and collapsed is state (`defaultCollapsed`, or `collapsed` and `onCollapsedChange`). Show Title is `title`, left out for no title. The `content` slot is `children`.",
+      "Filled look: Figma's docs say filled is elevated with a drop shadow and must not get a manual border, but the file gives it a 1px `outline/variant` border and only a transparent inner shadow (no drop shadow at all). luna-ui follows the docs, as chosen: filled has no border and uses Luna's elevation level 1 tokens for its shadow (0 2px 8px in `effect/drop-shadow`, 10% black), which the file never applies to the container itself. `bordered` adds Figma's 1px border to a filled container. The surface variant has no shadow, so it keeps the border by default (`bordered={false}` removes it). The border is always 1px, transparent when off, so toggling it does not shift the content.",
+      "Radius is 6px, bound to `radius/medium`, Luna's older scale that luna-ui does not generate (the `corner/*` scale has 4, 8 and 12px, but no 6px), so it is written as `rounded-[6px]`. Padding is 16px and the gap between header and content is 16px.",
+      "Title: title/medium-emphasized (16/24 Semi Bold) in a top-level container and title/small-emphasized (14/20 Semi Bold) in a nested one. The title node stores other numbers than its style; luna-ui follows the style.",
+      "Content gap: 24px (`spacing/large`) between children in the filled variant. Figma's surface variant has an untokenized 10px there, which looks like a leftover, so luna-ui uses 24px for both.",
+      "Collapsible (`collapsible`) is built on Base UI Collapsible: a button at the top right with `aria-expanded` and `aria-controls`, expanded by default. The button is luna-ui's icon Button with a 16px radius (as Figma's toggle), named by the title (`aria-labelledby`), or \"Toggle section\" without a title. Figma's two Nested variants have the toggle removed even though they have a Collapsed state, so luna-ui lets nested containers collapse too. The chevron's direction is not in the spec: luna-ui points it down when collapsed and up when expanded, a guess. Collapsed content stays in the DOM, hidden, so what people typed is kept. Figma gives no motion, so there is none beyond the chevron turning.",
+      "The container is a `div`, and a `role=\"group\"` named by its title when it has one. Figma's docs ask for collapsible only on full-width containers that are not in a row of containers; the component cannot enforce that.",
+    ],
+    status: "built",
+  },
 ]
 
 export function figmaPageUrl(component: ShowcaseComponent): string {
