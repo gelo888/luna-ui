@@ -5,78 +5,93 @@ Plan for the next session. `CLAUDE.md` loads automatically and holds the settled
 ## Paste this to start the session
 
 ```
-Read CLAUDE.md and docs/next-steps.md, then build Checkbox with the luna-component skill.
+Read CLAUDE.md and docs/next-steps.md, then build Tabs with the luna-component skill.
 
-This is the first real use of `pnpm spec` and the skill, so I want it to be a fair test:
-- Get the spec with `pnpm spec Checkbox` and read the file in parts. Don't start a sub-agent to read Figma.
+- Get the spec with `pnpm spec Tabs` and read the file in parts. Don't start a sub-agent to read Figma.
 - Ask me the scope questions in one round, with a recommended answer for each, before you write code.
-- I commit myself, so give me the git commands and don't run `git commit`.
-
-At the end, tell me:
-1. How many tokens the spec step cost.
-2. Anything in `pnpm spec` or the skill that was missing, wrong or awkward.
-3. What you changed in the script or the skill because of it.
+- I commit myself, so give me the git commands and don't run `git commit`, and leave out the Co-Authored-By line.
 ```
 
 ## State at the end of the last session
 
-- Built and committed: **Button**, **Badge**, **Input**, each with tests, a Showcase page and Figma notes.
-- Built and committed: **Checkbox**, checked in the browser, with the Disabled state dimming the label and description as Figma does.
-- Built and committed, checked in the browser: **Radio** and **Switch**. Switch's thumb slide and eased track are luna-ui's own motion.
-- Built, not yet compared with Figma by hand: **Card** (added on request, outside the first slice of 12): `Card` with `variant` card or list-card, `interactive`, `selected`, `loading`, and `CardList` for drag-to-reorder. Stats card, Nested and Collapsed/Expanded are left for later.
-- Built, not yet checked: **Table** (`Table` from `L2-Table`: `variant` interactive or simple, data-driven `columns` and `rows`; sort, selection with select-all over pages, density, sticky header, empty and loading states, tree rows, expanded detail, drag reorder, toolbar, filter panel, header menu and column settings; it never sorts or pages the rows itself; `L2-Table_Group` and `L2-Table_Full-Composition` left for later), **Modal** (`Modal` with `variant` confirmation, passive or transaction and three sizes; footer slots as props; Back; stacking by nesting), **Popover** (`L2-Popover`: `<Popover label title children sections icon trigger tooltip side>`, with the `info` prop on Input, Checkbox, Radio and Switch built on it; Select does not take `info` yet), **Message** (the `Messages` page as three components: `ValidationMessage`, `Message` the page banner, and `Toast` raised with `toast.success|info|error()` after mounting `<Toaster />` once; the three share the internal `message-parts.tsx`), **Chip** (`Chips` page: filter, category, status, severity and score variants; plain label unless given selected or dismiss props), **Paginator** (`L2-Paginator`, the table footer; owns the page maths; Default and Basic forms; page-size chip on Base UI Select), **Search** (`L2-Search` and the older compact field as `variant="compact"`; `onSearch` follows the docs' 3 characters and 500 ms; optional `results` opens the results menu under the field), **Menu** (action menu for any trigger, compound parts; shares its panel and rows with Select through the internal `menu-parts.tsx`), **Select** (from the Dropdown and Menu pages), **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
-- Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 402 tests, `pnpm build`. `cn` (src/lib/utils.ts) now knows Luna's `text-*` type styles: before, it dropped `text-label-large` when a text color followed.
-- Still to build (1 of the first slice): Tabs.
-- Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
+- Built and committed: **Button**, **Badge**, **Input**, **Checkbox**, **Radio** and **Switch**, checked in the browser against Figma.
+- Built and committed, not yet checked by hand: **Card** and **CardList**, **Tooltip**, **Container**, **Select**, **Menu**, **Search**, **Paginator**, **Chip**, **Message** (`ValidationMessage`, `Message`, `Toast`), **Popover** (with `info` on Input, Checkbox, Radio and Switch) and **Modal**.
+- Built, **uncommitted**, not yet checked: **Table** (`Table` from `L2-Table`: `variant` interactive or simple, data-driven `columns` and `rows`; sort, selection with select-all over pages, density, sticky header, empty and loading states, tree rows, expanded detail, drag reorder, toolbar, filter panel, header menu and column settings; it never sorts or pages the rows itself). Files: `table.tsx`, `table-cells.tsx`, `table-column-menu.tsx`, `table-filter-panel.tsx`, `table-toolbar.tsx`, `table-types.ts`, `use-reorder.ts`, plus small exports added to `card.tsx` (`Skeleton`) and `chip.tsx` (`Dot`, `SeverityShape`, `statusDot`).
+- Tooling: `pnpm tokens`, `pnpm spec <page>` and the `luna-component` skill. `cn` (src/lib/utils.ts) knows Luna's `text-*` type styles.
+- All checks passed: typecheck, lint, 402 tests, `pnpm build`.
+- Still to build (1 of the first slice): **Tabs** (Figma page Tabs, node 61030-5052; Base UI has `tabs`).
+- Checkbox, Radio and Switch share `control-field.tsx`. Select and Menu share `menu-parts.tsx`. Table's rows and column settings share `use-reorder.ts`, which has CardList's logic (CardList still has its own copy).
 
-## 1. Try the new workflow on Checkbox
+## 1. The user's checks, by hand against Figma
 
-This is a test of the script and the skill as much as a component. Run `/luna-component Checkbox` (or ask for it in words) and note:
+The user compares each component and reports mismatches with screenshots. Still open, in the order they were built: Card and CardList, Tooltip, Container, Select, Menu, Search, Paginator, Chip, Message, Popover (and `info`), Modal, Table. The list of what to look at for each is in `CLAUDE.md` under Open items.
 
-- Does `pnpm spec Checkbox` give enough to build from? It was checked while writing this plan: one set, about 118 lines, with `Condition` (Unchecked, Checked, Indeterminate), `State` (Default, Hover, Disabled) and a `Label` boolean property. It has no Focus variant, so read how focus is drawn elsewhere (Button's page, or ask) and do not assume.
-- How much of the spec file did you have to read? Read it in parts, not whole.
-- Did anything force a sub-agent or a raw `--variant` dump? If yes, extend `scripts/lib/figma-tree.mts` and say what was missing.
-- Did the skill's pitfalls list cover what went wrong? Add anything new to `.claude/skills/luna-component/SKILL.md` before finishing.
+Table needs the most care. Things that could only be checked in headless Chrome light mode so far:
 
-Expected scope questions for Checkbox: whether the label is part of the component, how Indeterminate is exposed (`checked="indeterminate"` in Base UI), and whether the focus ring is Button's 2px offset ring or something else (read the spec; do not assume).
+- Dark mode, including the row stripe (the two row tokens are the same grey in light mode).
+- Row heights at 28, 32 and 40px, and the header and cell spacing.
+- The sticky header inside `maxHeight`, and sticky pinned columns while scrolling sideways.
+- The header menu (shows on hover), Autosize (it measures real widths, so it only works in a browser), resizing by dragging.
+- Drag to reorder rows and column settings, and the drop line.
+- The toolbar wrapping in a narrow table, and the filter panel.
 
-## 2. Order for the rest of the first slice
+## 2. Next component: Tabs
 
-| # | Component | Figma page (node id) | Why this order |
-|---|---|---|---|
-| 1 | Checkbox | Checkbox (461865-5566) | Starts the form-control family |
-| 2 | Radio | Radio (461865-5568) | Same shape as Checkbox, reuse its patterns |
-| 3 | Switch | Switch (460360-15103) | Same family; `Condition` is Off/On |
-| 4 | Tooltip | Tooltip (60962-849) | Input's helper icon and icon-only buttons need it |
-| 5 | Popover | Popover (454349-3) | Built as `Popover`, plus `info` on Input, Checkbox, Radio and Switch |
-| 6 | Tabs | Tabs (61030-5052) | Independent |
-| 7 | Message | Messages (445432-640) | Built as `ValidationMessage`, `Message` and `Toast` |
-| 8 | Modal | Modal (449348-71) | Built as one `Modal` with three variants (confirmation, passive, transaction) |
-| 9 | Select | Dropdown (461865-5567) | Largest and least certain; do it last |
+Last of the first slice. Expected scope questions: Figma's variants and sizes, whether the panel is part of the component or only the list, controlled and uncontrolled value, overflow behavior, icons and counts in a tab, and what is left out. Base UI has `tabs`; check `node_modules/@base-ui/react/docs/react/components/tabs.md`.
 
-Base UI has primitives for all of these (`checkbox`, `radio`, `switch`, `tooltip`, `popover`, `tabs`, `dialog` and `alert-dialog`, `select`). Check `node_modules/@base-ui/react/docs/react/components/` before building. For form controls, prefer `Field` so labels and messages are wired for accessibility, as Input does.
+## 3. What Table still needs
 
-Select is built from the Dropdown and Menu pages. Pick list (448813-71), Cascade select (454253-71) and Autocomplete (460360-15099) are separate and still to do if wanted.
+Left out on purpose, in rough order of value:
 
-## 3. After each component
+1. **Stats card**, then `L2-Table_Full-Composition`: the table with a row of stat cards above it. Stats card is its own Figma set, left for later in Card.
+2. **`L2-Table_Group`**: up to 8 stacked table units with a group label (the page says little about how groups behave: ask).
+3. **Real indicator components**, then swap them into Table: Status indicator (`L2-Status_Indicator`), Severity indicator (`L2-Severity_Indicator`) and Tag (`L2-Tag`). Table draws its own dot, shape and tag in `table-cells.tsx` until then. Badge's "Status and Severity indicators" left-for-later item is the same work.
+4. **More built-in cell types**: Dropdown, Input, Inline Message, Platform and Image are `type: "custom"` today. Build them in once Select, Input and ValidationMessage have small cell forms. Add the cell **error icon** with them.
+5. **Pin to the right**, which needs sub-menus in Menu (Figma's Pin column has an arrow). Menu's sub-menus are left for later.
+6. **Keyboard grid navigation** between cells (arrow keys). It is a plain `<table>` now: Tab goes to each button.
+7. **Virtualization** for large row counts. The docs say to paginate past 250 rows, so only do it if a screen needs it.
+8. **The 10,000-results notice**: a page-level Message when results are capped. It is the screen's job; consider a documented example.
+9. **Tree and flat view toggle** from the docs, and the pagination inside an expanded detail. Both are the screen's job today (a nested `Table` takes `pagination`).
+10. **Touch support for dragging** rows and columns (native drag and drop does not work on touch). Same gap in CardList.
+11. **A state helper for the docs' "remember per user"**: `columnState` is controlled and the screen stores it. A small `useTableState` that persists to storage could be added if screens repeat it.
+12. Move CardList onto `use-reorder.ts`, so the drag logic lives in one place.
 
-- Run typecheck, lint, tests and `pnpm build`, and confirm Tailwind generated every class (the skill explains how).
-- Give the user the commit commands. The user commits themselves.
-- Add anything learned to the skill's pitfalls list.
+## 4. Other components' left-for-later lists
 
-## 4. Small follow-ups
+Each is in its registry notes and in `CLAUDE.md`. Collected here so the next session can pick:
+
+- **Card:** Stats card, Nested and Collapsed/Expanded, the footer's help icon, Key-Value, Status Indicator and Tag.
+- **Modal:** full-page modal, sidesheet, an unsaved-changes helper, Arrow, Second Primary, the header's Scrolled state.
+- **Select:** the menu's search field (Autocomplete's job), matched-text highlight, sub-menu chevron, skeleton rows, and the helper icon (`info`, see below).
+- **Menu:** sub-menus, the search field, link rows, a destructive row.
+- **Chip:** the filter chip's `Leading` property and a free leading slot.
+- **Message:** `ValidationMessage`'s `Toggle` property.
+- **Paginator:** Figma's `Results`, `Selection` and `Selection count` properties (the docs say not to add them).
+- **Input:** Count, Password and Text area variants, the 32px small field, the clear button.
+- **Badge:** Count, Tenant Type, Status and Severity indicators, the Sophos AI icon.
+- **Checkbox:** checkbox groups. **Radio:** group label and error message.
+- **Separate Figma pages not built:** Pick list (448813-71), Cascade select (454253-71), Autocomplete (460360-15099), List (454108-71), Stats card, Data visualization.
+
+## 5. Small follow-ups
 
 Do these when they fit, not first:
 
 1. Input: decide whether to reserve space for messages, as Figma does.
-2. Select has Figma's helper icon too: add `info` to it (it takes `InfoPopover` the way Input does; the label is a `peer-data-*` sibling of the trigger).
-3. Registry formatting: the Input, Select, Tabs and Tooltip entries in `src/showcase/registry.ts` have awkward line breaks. A Prettier config would fix it.
+2. Select: add `info` (the helper icon). It takes `InfoPopover` the way Input does; the label is a `peer-data-*` sibling of the trigger.
+3. Registry formatting: the Input, Select, Tabs, Tooltip and Table entries in `src/showcase/registry.ts` have long or awkward lines. A Prettier config (no semicolons, double quotes, 120 columns) would fix it. Until then do not run Prettier on that file.
+4. Prettier config in general: the repo style is unwritten. Add `.prettierrc` so `pnpm prettier --write` works without flags.
+5. Table's preview file is large; split the examples if more are added.
 
-## 5. After the first slice
+## 6. After each component
 
-- Components deliberately left out so far: Badge Count, Badge Tenant Type, Status and Severity indicators, Input's Count, Password, Search and Text area variants, and `_Field-Small`.
-- Remove the `shadcn` runtime dependency (`shadcn/tailwind.css` import) and decide how to ship luna-ui: an npm package, a registry, or both.
+- Run typecheck, lint, tests and `pnpm build`, and confirm Tailwind generated every class (the skill explains how).
+- Give the user the commit commands, with no `Co-Authored-By` line. The user commits themselves.
+- Add anything learned to the skill's pitfalls list.
+
+## 7. After the first slice
+
+- Remove the `shadcn` runtime dependency (`shadcn/tailwind.css` import) and decide how to ship luna-ui: an npm package, a registry, or both. Also keep the `cn` dependency in mind.
 - Decide whether luna-ui becomes public. Until then treat it as internal to Sophos and keep brand assets (like the Sophos AI icon) in a separate layer.
 - Replace Lucide with Figma's Material-style icons where a component needs one Lucide lacks.
-- Add `GLOSSARY.md` terms as new ones come up, and an ADR only for hard-to-reverse choices.
+- Add `GLOSSARY.md` terms as new ones come up (Table, Density, Pinned column, Detail row are candidates), and an ADR only for hard-to-reverse choices.
+- Consider a Showcase page of full screens (a Cases table with stats, filters and a modal) to prove the components fit together.
