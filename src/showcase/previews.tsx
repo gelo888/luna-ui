@@ -8,6 +8,7 @@ import { InputPreview } from "./previews/input"
 import { MenuPreview } from "./previews/menu"
 import { MessagePreview } from "./previews/message"
 import { PaginatorPreview } from "./previews/paginator"
+import { PopoverPreview } from "./previews/popover"
 import { RadioPreview } from "./previews/radio"
 import { SearchPreview } from "./previews/search"
 import { SelectPreview } from "./previews/select"
@@ -26,6 +27,7 @@ export const previews: Record<string, React.ComponentType> = {
   menu: MenuPreview,
   message: MessagePreview,
   paginator: PaginatorPreview,
+  popover: PopoverPreview,
   radio: RadioPreview,
   search: SearchPreview,
   select: SelectPreview,

@@ -1,5 +1,6 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 
+import type { PopoverInfo } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
 import { ControlField } from "./control-field"
@@ -9,18 +10,21 @@ type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className" | "children" | "
   label: React.ReactNode
   /** Text under the label, for extra detail about the setting. */
   description?: React.ReactNode
+  /** Figma's info icon after the label: it opens a Popover with more detail. `label` names its button. */
+  info?: PopoverInfo
   /** Applied to the whole field, so it can set margins or width. */
   className?: string
 }
 
 /** A 36x20 track for a setting that takes effect at once, with its label and an optional description. */
-function Switch({ label, description, disabled, className, ...props }: SwitchProps) {
+function Switch({ label, description, info, disabled, className, ...props }: SwitchProps) {
   return (
     <ControlField
       as="root"
       slot="switch"
       label={label}
       description={description}
+      info={info}
       disabled={disabled}
       className={className}
       descriptionIndent="pl-11"

@@ -2,6 +2,7 @@ import { Field } from "@base-ui/react/field"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import type { PopoverInfo } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
 import { ControlField } from "./control-field"
@@ -32,18 +33,21 @@ type RadioProps = Omit<RadioPrimitive.Root.Props, "className" | "children" | "re
   label: React.ReactNode
   /** Text under the label, for extra detail about the choice. */
   description?: React.ReactNode
+  /** Figma's info icon after the label: it opens a Popover with more detail. `label` names its button. */
+  info?: PopoverInfo
   /** Applied to the whole item, so it can set margins or width. */
   className?: string
 }
 
 /** A 16px circle for one option of a group, with its label and an optional description. */
-function Radio({ label, description, disabled, className, ...props }: RadioProps) {
+function Radio({ label, description, info, disabled, className, ...props }: RadioProps) {
   return (
     <ControlField
       as="item"
       slot="radio"
       label={label}
       description={description}
+      info={info}
       disabled={disabled}
       className={className}
       descriptionIndent="pl-6"

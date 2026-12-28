@@ -1,5 +1,7 @@
 import { Field } from "@base-ui/react/field"
 
+import { InfoPopover } from "@/components/ui/info-popover"
+import type { PopoverInfo } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
 type InputProps = Omit<Field.Control.Props, "className" | "children"> & {
@@ -7,6 +9,8 @@ type InputProps = Omit<Field.Control.Props, "className" | "children"> & {
   label: React.ReactNode
   /** Marks the field as required, with Luna's red asterisk after the label. */
   required?: boolean
+  /** Figma's helper icon after the label: it opens a Popover with more detail. `label` names its button. */
+  info?: PopoverInfo
   /** Text under the field, for constraints that should always be visible. */
   helperText?: React.ReactNode
   /** Error message. Setting it also marks the field as invalid. */
@@ -25,6 +29,7 @@ type InputProps = Omit<Field.Control.Props, "className" | "children"> & {
 function Input({
   label,
   required,
+  info,
   helperText,
   error,
   success,
@@ -70,24 +75,34 @@ function Input({
           )}
           {...props}
         />
-        <Field.Label
+        {/* Figma's label zone: the label and the info icon float together onto the border. The zone ignores clicks, so
+            they reach the input, except on the icon. */}
+        <div
           className={cn(
-            "pointer-events-none absolute top-1/2 left-small -translate-y-1/2 text-body-medium text-on-surface-variant",
-            "group-data-focused/field:top-0 group-data-focused/field:-ml-1 group-data-focused/field:bg-surface-container-lowest group-data-focused/field:px-1 group-data-focused/field:text-label-medium",
-            "group-data-filled/field:top-0 group-data-filled/field:-ml-1 group-data-filled/field:bg-surface-container-lowest group-data-filled/field:px-1 group-data-filled/field:text-label-medium",
-            "group-data-focused/field:text-(--field-accent)",
-            "group-data-invalid/field:text-error",
-            "group-data-disabled/field:text-text-disabled",
+            "pointer-events-none absolute top-1/2 left-small flex -translate-y-1/2 items-center gap-0.5",
+            "group-data-focused/field:top-0 group-data-focused/field:-ml-1 group-data-focused/field:bg-surface-container-lowest group-data-focused/field:px-1",
+            "group-data-filled/field:top-0 group-data-filled/field:-ml-1 group-data-filled/field:bg-surface-container-lowest group-data-filled/field:px-1",
           )}
         >
-          {label}
-          {required && (
-            <span aria-hidden className="text-label-large text-error">
-              {" "}
-              *
-            </span>
-          )}
-        </Field.Label>
+          <Field.Label
+            className={cn(
+              "text-body-medium text-on-surface-variant",
+              "group-data-focused/field:text-label-medium group-data-filled/field:text-label-medium",
+              "group-data-focused/field:text-(--field-accent)",
+              "group-data-invalid/field:text-error",
+              "group-data-disabled/field:text-text-disabled",
+            )}
+          >
+            {label}
+            {required && (
+              <span aria-hidden className="text-label-large text-error">
+                {" "}
+                *
+              </span>
+            )}
+          </Field.Label>
+          {info && <InfoPopover size={14} {...info} />}
+        </div>
         {trailing && <div className="flex shrink-0 items-center">{trailing}</div>}
       </div>
 

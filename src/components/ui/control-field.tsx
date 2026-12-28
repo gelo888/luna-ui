@@ -1,5 +1,7 @@
 import { Field } from "@base-ui/react/field"
 
+import { InfoPopover } from "@/components/ui/info-popover"
+import type { PopoverInfo } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
 type ControlFieldProps = {
@@ -11,6 +13,8 @@ type ControlFieldProps = {
   control: React.ReactNode
   label: React.ReactNode
   description?: React.ReactNode
+  /** Figma's info icon, after the label. It sits outside the `<label>`, so opening it does not toggle the control. */
+  info?: PopoverInfo
   disabled?: boolean
   className?: string
   /** The control's width plus the 8px gap, so the description lines up under the label. */
@@ -28,6 +32,7 @@ function ControlField({
   control,
   label,
   description,
+  info,
   disabled,
   className,
   descriptionIndent,
@@ -36,10 +41,13 @@ function ControlField({
 
   return (
     <Wrapper data-slot={slot} disabled={disabled} className={cn("flex flex-col gap-xxxsmall", className)}>
-      <Field.Label className="group/control flex items-center gap-xsmall text-label-large text-on-surface">
-        {control}
-        <span className="group-data-disabled/control:opacity-60">{label}</span>
-      </Field.Label>
+      <div className="flex items-center gap-xxsmall">
+        <Field.Label className="group/control flex min-w-0 items-center gap-xsmall text-label-large text-on-surface">
+          {control}
+          <span className="group-data-disabled/control:opacity-60">{label}</span>
+        </Field.Label>
+        {info && <InfoPopover size={18} {...info} />}
+      </div>
       {description && (
         <Field.Description
           className={cn("text-body-small text-on-surface-variant data-disabled:opacity-60", descriptionIndent)}

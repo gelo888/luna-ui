@@ -1,4 +1,5 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import type { PopoverInfo } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
 import { ControlField } from "./control-field"
@@ -8,18 +9,21 @@ type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "children"
   label: React.ReactNode
   /** Text under the label, for extra detail about the choice. */
   description?: React.ReactNode
+  /** Figma's info icon after the label: it opens a Popover with more detail. `label` names its button. */
+  info?: PopoverInfo
   /** Applied to the whole field, so it can set margins or width. */
   className?: string
 }
 
 /** A 16px box for one yes-or-no choice, with its label and an optional description. */
-function Checkbox({ label, description, disabled, className, ...props }: CheckboxProps) {
+function Checkbox({ label, description, info, disabled, className, ...props }: CheckboxProps) {
   return (
     <ControlField
       as="root"
       slot="checkbox"
       label={label}
       description={description}
+      info={info}
       disabled={disabled}
       className={className}
       descriptionIndent="pl-6"
