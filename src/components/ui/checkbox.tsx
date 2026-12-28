@@ -1,7 +1,7 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
-import { Field } from "@base-ui/react/field"
-
 import { cn } from "@/lib/utils"
+
+import { ControlField } from "./control-field"
 
 type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "children" | "render" | "parent"> & {
   /** Always shown: Luna requires a visible label. Clicking it toggles the checkbox. */
@@ -15,12 +15,15 @@ type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className" | "children"
 /** A 16px box for one yes-or-no choice, with its label and an optional description. */
 function Checkbox({ label, description, disabled, className, ...props }: CheckboxProps) {
   return (
-    <Field.Root
-      data-slot="checkbox"
+    <ControlField
+      as="root"
+      slot="checkbox"
+      label={label}
+      description={description}
       disabled={disabled}
-      className={cn("flex flex-col gap-xxxsmall", className)}
-    >
-      <Field.Label className="group/checkbox flex items-center gap-xsmall text-label-large text-on-surface">
+      className={className}
+      descriptionIndent="pl-6"
+      control={
         <CheckboxPrimitive.Root
           data-slot="checkbox-control"
           disabled={disabled}
@@ -29,11 +32,12 @@ function Checkbox({ label, description, disabled, className, ...props }: Checkbo
             "data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary",
             // Figma has no Focus variant, so this is Button's ring.
             "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary",
-            // Hover thickens the stroke. A filled box also gets Figma's halo: a 2px ring 1px outside it.
-            "not-data-disabled:group-hover/checkbox:border-2",
-            "not-data-disabled:data-unchecked:group-hover/checkbox:border-on-surface",
+            // Hover thickens the stroke. A filled box also gets Figma's halo: a 2px ring 1px outside it
+            // (`-inset-[5px]`: 3px outside the 2px hover border, since insets count from the padding box).
+            "not-data-disabled:group-hover/control:border-2",
+            "not-data-disabled:data-unchecked:group-hover/control:border-on-surface",
             // Checked and indeterminate are the two states without `data-unchecked`.
-            "not-data-disabled:not-data-unchecked:group-hover/checkbox:after:absolute not-data-disabled:not-data-unchecked:group-hover/checkbox:after:-inset-[3px] not-data-disabled:not-data-unchecked:group-hover/checkbox:after:rounded-[7px] not-data-disabled:not-data-unchecked:group-hover/checkbox:after:border-2 not-data-disabled:not-data-unchecked:group-hover/checkbox:after:border-primary-container",
+            "not-data-disabled:not-data-unchecked:group-hover/control:after:absolute not-data-disabled:not-data-unchecked:group-hover/control:after:-inset-[5px] not-data-disabled:not-data-unchecked:group-hover/control:after:rounded-[7px] not-data-disabled:not-data-unchecked:group-hover/control:after:border-2 not-data-disabled:not-data-unchecked:group-hover/control:after:border-primary-container",
             "data-disabled:pointer-events-none data-disabled:opacity-60 data-disabled:data-unchecked:bg-surface-container-low",
           )}
           {...props}
@@ -47,12 +51,8 @@ function Checkbox({ label, description, disabled, className, ...props }: Checkbo
             )}
           />
         </CheckboxPrimitive.Root>
-        <span className="group-data-disabled/checkbox:opacity-60">{label}</span>
-      </Field.Label>
-      {description && (
-        <Field.Description className="pl-6 text-body-small text-on-surface-variant data-disabled:opacity-60">{description}</Field.Description>
-      )}
-    </Field.Root>
+      }
+    />
   )
 }
 
