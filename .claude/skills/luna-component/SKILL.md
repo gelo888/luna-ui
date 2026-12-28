@@ -83,6 +83,8 @@ Conventions:
 - When awaiting `params` in a page, do it below a `<Suspense>` boundary.
 - Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`.
 - Testing Library cleanup is registered in `vitest.setup.ts`. Test behavior and accessibility (name, description, `aria-*`), not class names.
+- When a second component shares a look with a built one, move the shared classes into an internal file (`control-field.tsx` for Checkbox, Radio and Switch; `menu-parts.tsx` for Select and Menu) and have both import it. Base UI's parts set different state attributes for the same idea (Select `data-selected`, Menu `data-checked`), so shared classes use a custom variant defined in `globals.css` (`chosen:`, `group-chosen/item:`). shadcn's stylesheet already defines `data-checked:` and `data-disabled:` as presence matches, and a broken `data-selected:`.
+- Opening a Base UI Menu with the keyboard focuses its first item, so a test presses Enter, not ArrowDown then Enter.
 
 ## 5. Verify
 

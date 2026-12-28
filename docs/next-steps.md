@@ -24,9 +24,9 @@ At the end, tell me:
 - Built and committed: **Checkbox**, checked in the browser, with the Disabled state dimming the label and description as Figma does.
 - Built and committed, checked in the browser: **Radio** and **Switch**. Switch's thumb slide and eased track are luna-ui's own motion.
 - Built, not yet compared with Figma by hand: **Card** (added on request, outside the first slice of 12): `Card` with `variant` card or list-card, `interactive`, `selected`, `loading`, and `CardList` for drag-to-reorder. Stats card, Nested and Collapsed/Expanded are left for later.
-- Built, not yet checked: **Select** (from the Dropdown and Menu pages), **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
+- Built, not yet checked: **Menu** (action menu for any trigger, compound parts; shares its panel and rows with Select through the internal `menu-parts.tsx`), **Select** (from the Dropdown and Menu pages), **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 151 tests, `pnpm build`.
+- All checks passed: typecheck, lint, 164 tests, `pnpm build`.
 - Still to build (4 of the first slice): Tabs, Popover, Modal, Message.
 - Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
 

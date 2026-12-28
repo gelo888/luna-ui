@@ -2,10 +2,22 @@
 
 import { Field } from "@base-ui/react/field"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
-import { Check, ChevronDown, X } from "lucide-react"
+import { ChevronDown, X } from "lucide-react"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+
+import {
+  MenuEmptyRow,
+  MenuRowContent,
+  MenuTick,
+  menuIndicatorClass,
+  menuLabelClass,
+  menuPanelClass,
+  menuRowClass,
+  menuSectionLabelClass,
+  menuSeparatorClass,
+} from "./menu-parts"
 
 type SelectOption = {
   value: string
@@ -256,24 +268,16 @@ function Select(props: SelectProps) {
           <SelectPrimitive.Positioner alignItemWithTrigger={false} side="bottom" sideOffset={4} className="z-50">
             <SelectPrimitive.Popup
               data-slot="select-menu"
-              className={cn(
-                "max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-[6px] border border-border-outline-variant bg-surface-container-lowest py-xsmall outline-none",
-                // Elevation level 2: not drawn in Figma's menu, added so it separates from what is under it.
-                "shadow-[var(--effect-elevation-level-2-offset-x)_var(--effect-elevation-level-2-offset-y)_var(--effect-elevation-level-2-blur)_var(--effect-elevation-level-2-spread)_var(--color-effect-elevation-level-2-shadow)]",
-              )}
+              className={cn(menuPanelClass, "w-(--anchor-width)")}
             >
               <SelectPrimitive.List>
-                {flat.length === 0 && (
-                  <div className="flex h-9 items-center justify-center px-medium text-body-medium text-on-surface-variant">
-                    {emptyText}
-                  </div>
-                )}
+                {flat.length === 0 && <MenuEmptyRow>{emptyText}</MenuEmptyRow>}
                 {options.map((entry, index) =>
                   isSeparator(entry) ? (
-                    <SelectPrimitive.Separator key={`separator-${index}`} data-slot="select-separator" className="my-xxsmall h-px bg-border-outline-variant" />
+                    <SelectPrimitive.Separator key={`separator-${index}`} data-slot="select-separator" className={menuSeparatorClass} />
                   ) : isSection(entry) ? (
                     <SelectPrimitive.Group key={`section-${entry.label}`}>
-                      <SelectPrimitive.GroupLabel className="px-medium pt-xsmall pb-xxxsmall text-label-medium font-semibold text-on-surface-variant">
+                      <SelectPrimitive.GroupLabel className={menuSectionLabelClass}>
                         {entry.label}
                       </SelectPrimitive.GroupLabel>
                       {entry.options.map((option) => (
@@ -312,40 +316,18 @@ function Item({ option, multiple }: { option: SelectOption; multiple: boolean })
       value={option.value}
       label={option.label}
       disabled={option.disabled}
-      className={cn(
-        "group/item flex min-h-9 w-full cursor-default items-center gap-xsmall px-medium text-left outline-none select-none",
-        "data-highlighted:not-data-[selected]:bg-surface-state-hover",
-        "data-[selected]:bg-surface-state-selected active:bg-surface-state-selected",
-        "data-disabled:pointer-events-none data-disabled:bg-surface-container-low",
-      )}
+      className={menuRowClass}
     >
-      {multiple && (
-        <span
-          aria-hidden
-          className="flex size-4 shrink-0 items-center justify-center rounded-xs border-[1.5px] border-border-subtle bg-surface-container-lowest group-data-disabled/item:opacity-60 group-data-[selected]/item:border-primary group-data-[selected]/item:bg-primary"
-        >
-          <Check className="hidden size-3 stroke-3 text-on-primary group-data-[selected]/item:block" />
-        </span>
-      )}
-      {option.icon && (
-        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-on-surface-variant [&_svg:not([class*='size-'])]:size-5">
-          {option.icon}
-        </span>
-      )}
-      <span className="flex min-w-0 flex-1 flex-col gap-xxxsmall py-xsmall group-data-disabled/item:opacity-60">
-        <SelectPrimitive.ItemText className="truncate text-body-medium text-on-surface group-data-[selected]/item:text-label-large">
-          {option.label}
-        </SelectPrimitive.ItemText>
-        {option.subtitle && <span className="truncate text-body-small text-on-surface-variant">{option.subtitle}</span>}
-      </span>
-      {option.count !== undefined && (
-        <span className="shrink-0 rounded-xs bg-badge-neutral-container px-xxsmall py-xxxsmall text-label-small font-semibold text-badge-neutral-on-container group-data-disabled/item:opacity-60">
-          {option.count}
-        </span>
-      )}
+      <MenuRowContent
+        checkbox={multiple}
+        icon={option.icon}
+        subtitle={option.subtitle}
+        count={option.count}
+        label={<SelectPrimitive.ItemText className={menuLabelClass}>{option.label}</SelectPrimitive.ItemText>}
+      />
       {!multiple && (
-        <SelectPrimitive.ItemIndicator className="flex shrink-0 text-on-surface group-data-disabled/item:opacity-60">
-          <Check aria-hidden className="size-[18px]" />
+        <SelectPrimitive.ItemIndicator className={menuIndicatorClass}>
+          <MenuTick />
         </SelectPrimitive.ItemIndicator>
       )}
     </SelectPrimitive.Item>

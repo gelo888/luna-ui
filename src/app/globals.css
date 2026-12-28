@@ -4,6 +4,8 @@
 @import "../styles/tokens.css";
 
 @custom-variant dark (&:is(.dark *));
+/* A menu row that is chosen: Base UI's Select sets `data-selected`, its Menu sets `data-checked`. */
+@custom-variant chosen (&:where([data-selected], [data-checked]:not([data-checked="false"])));
 
 /* Hand-written mapping from Luna's generated tokens (src/styles/tokens.css) to Tailwind. */
 @theme inline {
