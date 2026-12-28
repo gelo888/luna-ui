@@ -78,15 +78,31 @@ export const components: ShowcaseComponent[] = [
     figmaNodeId: "60811-53418",
     figmaSets: [
       {
-        name: "Badge_Semantic",
+        name: "L2-Badge_Semantic",
         props: [
-          { name: "Size", values: [] },
+          { name: "Size", values: ["Default", "Small", "Extra small"] },
           { name: "Type", values: ["Informative", "Neutral", "Caution", "Positive", "Error"] },
         ],
       },
-      { name: "Badge_Count", props: [state()] },
+      {
+        name: "L2-Badges-Feature Preview",
+        props: [
+          { name: "Size", values: ["Default", "Small", "Extra small"] },
+          { name: "Type", values: ["Preview", "Private Preview", "Beta", "Debug"] },
+        ],
+      },
     ],
-    status: "planned",
+    notes: [
+      "One Badge covers Figma's Badge_Semantic and Badges-Feature Preview sets, which differ only in color. Figma's Type is the `variant` prop.",
+      "Not included yet: Badge_Count (different geometry, states and overflow; the only interactive badge), Badge_Tenant Type, Status_Indicator (marked legacy in Figma) and Severity_Indicator.",
+      "Figma's docs only mention Default and Small, but the file also has Extra small, so luna-ui includes it. Heights are 26, 18 and 16px.",
+      "The corner radius is 4px, not a pill, even though Figma's docs say 'pill badges'.",
+      "Label type is Inter 600 at 12/16, 10/14 and 10/14 with 0.5 tracking, taken from Figma's text nodes. Luna's type scale has no matching style, and Figma's attached text styles disagree with the nodes.",
+      "Labels are uppercase through CSS, so write them as normal text.",
+      "The optional Sophos AI gradient icon is a brand asset and is left out. Any icon can still be passed as a child.",
+      "Figma's token file also has an older, unused solid `color/badge/*` family. Only `color/badge/neutral/*` is used.",
+    ],
+    status: "built",
   },
   {
     slug: "checkbox",
