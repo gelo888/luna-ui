@@ -2,6 +2,7 @@ import { BadgePreview } from "./previews/badge"
 import { ButtonPreview } from "./previews/button"
 import { CardPreview } from "./previews/card"
 import { CheckboxPreview } from "./previews/checkbox"
+import { ChipPreview } from "./previews/chip"
 import { ContainerPreview } from "./previews/container"
 import { InputPreview } from "./previews/input"
 import { MenuPreview } from "./previews/menu"
@@ -18,6 +19,7 @@ export const previews: Record<string, React.ComponentType> = {
   button: ButtonPreview,
   card: CardPreview,
   checkbox: CheckboxPreview,
+  chip: ChipPreview,
   container: ContainerPreview,
   input: InputPreview,
   menu: MenuPreview,

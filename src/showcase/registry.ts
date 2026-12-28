@@ -397,6 +397,64 @@ export const components: ShowcaseComponent[] = [
     ],
     status: "built",
   },
+  {
+    slug: "chip",
+    name: "Chip",
+    figmaPage: "Chips",
+    figmaNodeId: "449400-712",
+    figmaSets: [
+      {
+        name: "L2-Filter_Chip",
+        props: [
+          { name: "Dismissible", values: ["On", "Off"] },
+          { name: "Size", values: ["Default", "Small"] },
+          { name: "State", values: ["selected", "default", "hover", "disabled", "error", "error-focus", "focus"] },
+        ],
+      },
+      {
+        name: "L2-Chip_Category",
+        props: [
+          { name: "Category", values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"] },
+          { name: "Dismissible", values: ["On", "Off"] },
+          { name: "Size", values: ["Default", "Small"] },
+          { name: "State", values: ["default", "selected"] },
+        ],
+      },
+      {
+        name: "L2-Chip_Status",
+        props: [
+          { name: "Type", values: ["Info", "Warning", "Error", "Success", "Neutral"] },
+          { name: "Dismissible", values: ["On", "Off"] },
+          { name: "State", values: ["default", "selected"] },
+        ],
+      },
+      {
+        name: "L2-Chip_Severity",
+        props: [
+          { name: "Level", values: ["Critical", "High", "Medium", "Low", "Info"] },
+          { name: "Dismissible", values: ["On", "Off"] },
+          { name: "State", values: ["default", "selected"] },
+        ],
+      },
+      {
+        name: "L2-Chip_Score",
+        props: [
+          { name: "Band", values: ["Critical", "High", "Medium", "Low", "Minimal"] },
+          { name: "State", values: ["default", "selected"] },
+        ],
+      },
+    ],
+    notes: [
+      "Not one of the first slice's 12 components: added on request, after Paginator. Figma's Chips page has five public sets (`L2-Filter_Chip`, `L2-Chip_Category`, `L2-Chip_Status`, `L2-Chip_Severity`, `L2-Chip_Score`) and three internal ones: `_Chip Base` (the shared anatomy), `_Chip Dot` and `_Chip Severity Shape`. They are one `Chip` with `variant` `filter` (the default), `category`, `status`, `severity` or `score`, as chosen. Score has its own anatomy, so it takes its own props. The Tag (a label that describes a record) is a separate Figma page and is not a Chip: the docs say so.",
+      'Each variant picks its look with one `tone` prop, typed per variant: category `1` to `12` (Figma\'s Category), status `info`, `warning`, `error`, `success` or `neutral` (Type), severity `critical`, `high`, `medium`, `low` or `info` (Level), score `critical`, `high`, `medium`, `low` or `minimal` (Band). The filter chip has no tone. The label is `children`; `count` shows ` (2)` after it (the base\'s Count property), as one run of text so the accessible name reads "Priority (2)".',
+      "Interactivity is by props, as the docs ask (\"chosen for each chip, not set by its type\"). A chip with none of `selected`, `defaultSelected`, `onSelectedChange` or `onDismiss` is a plain `<span>`: no hover, pressed or focus state, not in the tab order, no pointer cursor, and never shown selected. Any of the three selected props makes the body a button with `role=\"checkbox\"` and `aria-checked` (the docs: checkbox for a toggle), controlled or not. `onDismiss` adds the ✕ as its own button beside the body (not inside it), and `dismissLabel` is required with it, because the docs ask for a name such as \"Remove filter: Priority\". Any variant can be dismissible or a toggle, as the docs say.",
+      "Look, from `_Chip Base`: a bordered box with `corner/extra-small`, fill `surface/container/lowest`, 1px `outline/variant` border, `on-surface` text. Default size is 32px high with 12px left padding, 8px between parts and 8px right padding beside the ✕ (12px without it), label/large; the ✕ is a 14px glyph in an 18px box. Small is 20px high (Filter and Category only, as in Figma) with 8px left padding, 4px between parts, 6px right padding, label/small and a 16px box. The Category dot is 6px in `category/N/on-container`; the Status dot is 6px in `feedback/*-dot`; the Severity shape is a 12px regular polygon in a 16px box in `alerts-severity/*`: 6, 5, 4 and 3 corners for Critical, High, Medium and Low (read from the file's polygon node, which the spec does not print), and a circle for Info. The shapes are stretched to fill the box, as Figma does for a regular polygon (an assumption). Figma's docs say the category chips use `category-N-container` and `-stroke`, but the file draws a neutral chip with only the dot coloured, so the file wins.",
+      "States: Selected is a 2px `on-surface` border drawn inside on the default size (the 1px border plus a 1px inset shadow, so the label does not move) and 1px on small. Error (Filter only, as in Figma) is a 1px `error` border and an `error` focus ring. Disabled is 60% opacity (Figma draws it only on a non-dismissible filter chip; luna-ui allows it on any interactive chip and turns off the ✕ too). Hover is the 5% neutral overlay (`surface/overlay/neutral-5`), as Figma draws it on a dismissible chip, and luna-ui uses it on every interactive chip. Pressed (a 10% overlay), the ✕'s own round hover, and the 24px hit area around the ✕ are luna-ui's own. Focus is Figma's ring (2px `primary`, 2px outside, 8px radius), drawn around the whole chip whichever button has focus.",
+      "Score: a 24px pill, 42px minimum width, 8px side padding, 1px `severity/*/stroke` border, `severity/*/container` fill and `severity/*/accent` text in label/medium semi bold (the node stores a stale line height; the style wins). Minimal uses the `info` severity tokens. The docs say it is non-interactive unless clicking it does something, so it takes the toggle props but not the dismiss. Hover, pressed and focus on a toggling score chip are luna-ui's own; Figma designs only Default and Selected.",
+      "Left for later: Figma's `Leading` and `Leading item` properties on the filter chip (a dot before a filter; the Category chip is the coloured one), and a free leading slot. Clear all and Copy all are the container's job, as the docs say. Sorting a group's chips alphabetically is the screen's job.",
+    ],
+    status: "built",
+  },
 ]
 
 export function figmaPageUrl(component: ShowcaseComponent): string {
