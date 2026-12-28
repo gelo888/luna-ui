@@ -325,7 +325,7 @@ export function describer(ix: FigmaIndex, used: TokenUse) {
     same(["padT", "padB"], "padY")
     if (Object.keys(bound).length) d.push(`vars{${Object.entries(bound).map(([k, v]) => `${k}=${v}`).join(", ")}}`)
 
-    const refs = (p.componentPropRefs ?? []).map((r: Node) => `${r.componentPropNodeField}→${ix.propNames.get(keyOf(r.defID)) ?? "?"}`)
+    const refs = (p.componentPropRefs ?? []).map((r: Node) => `${r.componentPropNodeField}→${(r.defID && ix.propNames.get(keyOf(r.defID))) ?? "?"}`)
     if (refs.length) d.push(`props{${refs.join(", ")}}`)
     return d.join("; ")
   }

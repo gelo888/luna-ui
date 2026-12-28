@@ -264,8 +264,33 @@ export const components: ShowcaseComponent[] = [
     name: "Message",
     figmaPage: "Messages",
     figmaNodeId: "445432-640",
-    figmaSets: [{ name: "Message", props: [state()] }],
-    status: "planned",
+    figmaSets: [
+      {
+        name: "L2-Validation Message",
+        props: [
+          { name: "State", values: ["Info", "Caution", "Error", "Success"] },
+          { name: "Style", values: ["Inline message", "Sectional banner"] },
+        ],
+      },
+      {
+        name: "L2-Message",
+        props: [
+          { name: "State", values: ["Info", "Error", "Caution", "Success"] },
+          { name: "CTA", values: ["TwoButtons"] },
+        ],
+      },
+      { name: "L2-Toast", props: [{ name: "Type", values: ["Success", "Info", "Error"] }] },
+    ],
+    notes: [
+      "Figma's Messages page has three public sets, built as three components as chosen: `ValidationMessage` (`L2-Validation Message`), `Message` (`L2-Message`, the page banner) and `Toast` (`L2-Toast`). They share `message-parts.tsx` (internal): the four states and their icons, `_Message Button` and `_Message Dismiss`. The page's other internal set, `_Inline Icon`, is the validation message's icon. `Message` is the registry's name for the whole page.",
+      "ValidationMessage: `variant` `inline` (default) or `sectional` (Figma's Style: Inline message, Sectional banner) and `state` `info` (default), `caution`, `error` or `success`. `children` is the text; a sectional banner also takes `items` (the bullet list) and `link` (one `{ label, href }` at the end of the text, underlined, a thicker line on hover, the banner's text colour). `onRetry` and `retryLabel` (Retry, error only, as in Figma) render a small tertiary Button at the end. `loading` (a sectional `info` banner only, as the docs say; ignored elsewhere, so a dynamic `state` still compiles, and likewise `onRetry` outside an error) swaps the icon for a 16px spinner and sets `role=\"status\"` and `aria-busy`. Figma's `Icon` property exists only to turn the icon off for loading, so it is not a prop. Left out, as chosen: the `Toggle` property (a Switch under a sectional banner); the screen places a Switch under the banner.",
+      "ValidationMessage look: inline is a 16px icon box (20px line), 4px gap, body/medium-emphasized (Inter Medium: the style wins over the docs' \"semi bold\"), no background. Sectional adds a `*/container` fill, `corner/small` 8px (Figma's `radius/large`), 12px sides and 8px top and bottom. The info message is grey (`status/info/*`), as Figma draws it; the others use `on/*/container` text. It has no role of its own (the docs ask for `role=\"alert\"` only when an error appears after the person acts, so pass `role`) and takes `aria-describedby` through `id`. The bullet list is a real `<ul>` with `list-inside list-disc`, which wraps under the bullet as Figma's \"• \" text does.",
+      "Message: `state` `info` (default), `error`, `caution` or `success`, `title` (required) and `children` (the supporting text). `actions` is up to two `{ label, onClick }` buttons (Figma's CTA TwoButtons, `_Message Button`: 26px, 4px radius, an outline in `*/stroke` that darkens to `*/border` on hover, a 10% overlay when pressed). `onDismiss` shows the ✕ (Figma's `Show close`; the docs say every banner has one, so it is the screen's choice) and `dismissLabel` names it (default \"Dismiss\"). The banner does not hide itself. Look: 6px radius (the older `radius/medium`, written `rounded-[6px]`), 16px and 12px padding, 12px gap, `*/container` fill, 1px `*/border` (success uses `success/stroke`, as the file draws it), 20px icon, title label/large-emphasized in the state colour, text body/medium in `on-surface`. Stacking order and the three-banner maximum are the screen's job.",
+      "Toast: `<Toaster />` mounted once (the Showcase mounts it in the root layout), then `toast.success(title, options)`, `toast.info(title, options)`, `toast.error(title, options)` and `toast.dismiss(id?)` from anywhere, even outside React (Base UI's global toast manager). Options: `description` (may hold a link), `id`, and on success and info `action` (`{ label, onClick }`; choosing it runs `onClick` and closes the toast) and `persistent`. Success and info dismiss after 3 seconds; an error never does and has no action; persistent has no timer. There is no caution toast, as the docs say. A repeated error with the same text shows once (an id from its text). The timers pause while the pointer or keyboard focus is on the toasts and while the window is not focused (Base UI); Esc closes a focused toast; F6 jumps to the toasts. Bottom centre, 24px above the edge, 480px wide (full width less 16px on a narrow screen), newest on top, three at most.",
+      "Toast differences: Base UI keeps a fourth toast mounted and marks the oldest `data-limited`, so luna-ui hides it (`display: none`) instead of removing the oldest auto-dismissing one and queueing the newest, as the docs describe. Toasts are laid out in a column, not Base UI's overlapping stack. Base UI announces an error as an assertive alert and hides the toast itself from assistive technology until it has focus; success and information are announced politely through the region (the docs ask for `role=\"status\"`). The ✕ is `aria-hidden={false}` because Base UI hides it until the stack is expanded. The slide and fade (200ms, off for reduced motion) and the elevation-level-2 shadow are luna-ui's own; Figma draws neither. The ✕ is `_Message Dismiss` (20px box, 14px glyph) in both Message and Toast, where Figma's toast draws a bare 18px icon. Figma puts a 2px gap between a toast's text and its button.",
+      "Icons are Lucide outlines (Info, TriangleAlert, CircleAlert, CircleCheck); Figma uses Material icons, filled for caution and error per the docs, so expect a mismatch. The page's copy guidelines (lead with the condition, no \"Error:\" prefix, past tense for a completed toast) are the screen's job.",
+    ],
+    status: "built",
   },
 
   // Added after the first slice, on request.

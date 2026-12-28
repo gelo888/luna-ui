@@ -6,6 +6,7 @@ import { ChipPreview } from "./previews/chip"
 import { ContainerPreview } from "./previews/container"
 import { InputPreview } from "./previews/input"
 import { MenuPreview } from "./previews/menu"
+import { MessagePreview } from "./previews/message"
 import { PaginatorPreview } from "./previews/paginator"
 import { RadioPreview } from "./previews/radio"
 import { SearchPreview } from "./previews/search"
@@ -23,6 +24,7 @@ export const previews: Record<string, React.ComponentType> = {
   container: ContainerPreview,
   input: InputPreview,
   menu: MenuPreview,
+  message: MessagePreview,
   paginator: PaginatorPreview,
   radio: RadioPreview,
   search: SearchPreview,

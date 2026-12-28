@@ -24,10 +24,10 @@ At the end, tell me:
 - Built and committed: **Checkbox**, checked in the browser, with the Disabled state dimming the label and description as Figma does.
 - Built and committed, checked in the browser: **Radio** and **Switch**. Switch's thumb slide and eased track are luna-ui's own motion.
 - Built, not yet compared with Figma by hand: **Card** (added on request, outside the first slice of 12): `Card` with `variant` card or list-card, `interactive`, `selected`, `loading`, and `CardList` for drag-to-reorder. Stats card, Nested and Collapsed/Expanded are left for later.
-- Built, not yet checked: **Chip** (`Chips` page: filter, category, status, severity and score variants; plain label unless given selected or dismiss props), **Paginator** (`L2-Paginator`, the table footer; owns the page maths; Default and Basic forms; page-size chip on Base UI Select), **Search** (`L2-Search` and the older compact field as `variant="compact"`; `onSearch` follows the docs' 3 characters and 500 ms; optional `results` opens the results menu under the field), **Menu** (action menu for any trigger, compound parts; shares its panel and rows with Select through the internal `menu-parts.tsx`), **Select** (from the Dropdown and Menu pages), **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
+- Built, not yet checked: **Message** (the `Messages` page as three components: `ValidationMessage`, `Message` the page banner, and `Toast` raised with `toast.success|info|error()` after mounting `<Toaster />` once; the three share the internal `message-parts.tsx`), **Chip** (`Chips` page: filter, category, status, severity and score variants; plain label unless given selected or dismiss props), **Paginator** (`L2-Paginator`, the table footer; owns the page maths; Default and Basic forms; page-size chip on Base UI Select), **Search** (`L2-Search` and the older compact field as `variant="compact"`; `onSearch` follows the docs' 3 characters and 500 ms; optional `results` opens the results menu under the field), **Menu** (action menu for any trigger, compound parts; shares its panel and rows with Select through the internal `menu-parts.tsx`), **Select** (from the Dropdown and Menu pages), **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 232 tests, `pnpm build`.
-- Still to build (4 of the first slice): Tabs, Popover, Modal, Message.
+- All checks passed: typecheck, lint, 272 tests, `pnpm build`. `cn` (src/lib/utils.ts) now knows Luna's `text-*` type styles: before, it dropped `text-label-large` when a text color followed.
+- Still to build (3 of the first slice): Tabs, Popover, Modal.
 - Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
 
 ## 1. Try the new workflow on Checkbox
@@ -51,7 +51,7 @@ Expected scope questions for Checkbox: whether the label is part of the componen
 | 4 | Tooltip | Tooltip (60962-849) | Input's helper icon and icon-only buttons need it |
 | 5 | Popover | Popover (454349-3) | Same overlay machinery as Tooltip |
 | 6 | Tabs | Tabs (61030-5052) | Independent |
-| 7 | Message | Messages (445432-640) | Also contains Validation Message and Toast; decide scope first |
+| 7 | Message | Messages (445432-640) | Built as `ValidationMessage`, `Message` and `Toast` |
 | 8 | Modal | Modal (449348-71) | Uses Button; `Modal_Confirmation` has a Destructive property |
 | 9 | Select | Dropdown (461865-5567) | Largest and least certain; do it last |
 
