@@ -5,6 +5,7 @@ import { CheckboxPreview } from "./previews/checkbox"
 import { InputPreview } from "./previews/input"
 import { RadioPreview } from "./previews/radio"
 import { SwitchPreview } from "./previews/switch"
+import { TooltipPreview } from "./previews/tooltip"
 
 /** Live examples for components that are built, keyed by registry slug. */
 export const previews: Record<string, React.ComponentType> = {
@@ -15,4 +16,5 @@ export const previews: Record<string, React.ComponentType> = {
   input: InputPreview,
   radio: RadioPreview,
   switch: SwitchPreview,
+  tooltip: TooltipPreview,
 }

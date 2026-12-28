@@ -24,9 +24,10 @@ At the end, tell me:
 - Built and committed: **Checkbox**, checked in the browser, with the Disabled state dimming the label and description as Figma does.
 - Built and committed, checked in the browser: **Radio** and **Switch**. Switch's thumb slide and eased track are luna-ui's own motion.
 - Built, not yet compared with Figma by hand: **Card** (added on request, outside the first slice of 12): `Card` with `variant` card or list-card, `interactive`, `selected`, `loading`, and `CardList` for drag-to-reorder. Stats card, Nested and Collapsed/Expanded are left for later.
+- Built, not yet checked: **Tooltip** (wraps one element, `content` and `side`).
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 97 tests, `pnpm build`.
-- Still to build (6 of the first slice): Select, Tabs, Tooltip, Popover, Modal, Message.
+- All checks passed: typecheck, lint, 117 tests, `pnpm build`.
+- Still to build (5 of the first slice): Select, Tabs, Popover, Modal, Message.
 - Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
 
 ## 1. Try the new workflow on Checkbox
@@ -69,7 +70,7 @@ Select: the page "Dropdown" (461865-5567) exists, but "Select" could also mean o
 Do these when they fit, not first:
 
 1. Input: decide whether to reserve space for messages, as Figma does.
-2. Once Tooltip exists, add Input's helper icon.
+2. Tooltip exists now: add the `info` prop to Input (helper icon), Checkbox, Radio and Switch. First decide Tooltip or Popover with `openOnHover` for the info icon (see the Tooltip registry note).
 3. Registry formatting: the Input, Select, Tabs and Tooltip entries in `src/showcase/registry.ts` have awkward line breaks. A Prettier config would fix it.
 
 ## 5. After the first slice
