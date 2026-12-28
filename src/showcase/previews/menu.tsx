@@ -16,6 +16,7 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu"
 import {
+  MenuHighlight,
   MenuRowContent,
   MenuTick,
   menuIndicatorClass,
@@ -93,9 +94,19 @@ type StaticRowProps = {
   subtitle?: string
   count?: number
   icon?: React.ReactNode
+  /** Shows the first match of this text in semi bold (Figma's Highlight property). */
+  highlight?: string
 }
 
-function StaticRow({ label = "Menu item", state = "default", type = "single", subtitle, count, icon }: StaticRowProps) {
+function StaticRow({
+  label = "Menu item",
+  state = "default",
+  type = "single",
+  subtitle,
+  count,
+  icon,
+  highlight,
+}: StaticRowProps) {
   const selected = state === "selected"
   return (
     <div
@@ -112,7 +123,9 @@ function StaticRow({ label = "Menu item", state = "default", type = "single", su
         icon={icon}
         subtitle={subtitle}
         count={count}
-        label={<span className={menuLabelClass}>{label}</span>}
+        label={
+          <span className={menuLabelClass}>{highlight ? <MenuHighlight text={label} query={highlight} /> : label}</span>
+        }
       />
       {type === "single" && selected && (
         <span className={menuIndicatorClass}>
@@ -183,6 +196,9 @@ function Gallery() {
         <Cell title="With subtitle">
           <StaticRow subtitle="Subtitle text" />
         </Cell>
+        <Cell title="With text highlight">
+          <StaticRow label="Menu Item" highlight="Menu" />
+        </Cell>
         <Cell title="With leading icon">
           <StaticRow icon={<Settings />} />
         </Cell>
@@ -241,8 +257,8 @@ function Gallery() {
         </Cell>
       </Section>
       <p className="text-body-small text-on-surface-variant">
-        Not built yet from this Figma page: the search field at the top of a menu and the matched-text highlight
-        (Autocomplete), and the sub-menu chevron.
+        Not built yet from this Figma page: the search field at the top of a menu (Autocomplete) and the sub-menu
+        chevron. Search shows the matched-text highlight in its results menu.
       </p>
 
       <Section title="Examples — the menu opens from any trigger, not just a field">

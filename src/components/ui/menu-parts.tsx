@@ -68,7 +68,10 @@ function MenuRowContent({ label, subtitle, count, icon, checkbox }: MenuRowConte
         </span>
       )}
       {icon && (
-        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-on-surface-variant [&_svg:not([class*='size-'])]:size-5">
+        <span
+          aria-hidden
+          className="flex size-6 shrink-0 items-center justify-center text-on-surface-variant [&_svg:not([class*='size-'])]:size-5"
+        >
           {icon}
         </span>
       )}
@@ -85,13 +88,35 @@ function MenuRowContent({ label, subtitle, count, icon, checkbox }: MenuRowConte
   )
 }
 
+/**
+ * A label with the part that matches what was typed in semi bold (Figma's `Highlight` property: label/large
+ * emphasized for the match, body/medium for the rest). The first match counts, anywhere in the label, ignoring case.
+ */
+function MenuHighlight({ text, query }: { text: string; query: string }) {
+  const needle = query.trim().toLowerCase()
+  const at = needle ? text.toLowerCase().indexOf(needle) : -1
+  if (at < 0) return text
+  return (
+    <>
+      {text.slice(0, at)}
+      <strong className="text-label-large font-semibold">{text.slice(at, at + needle.length)}</strong>
+      {text.slice(at + needle.length)}
+    </>
+  )
+}
+
 /** The row shown when there is nothing to list (Figma's `_Menu Empty`). */
 function MenuEmptyRow({ children }: { children: React.ReactNode }) {
-  return <div className="flex h-9 items-center justify-center px-medium text-body-medium text-on-surface-variant">{children}</div>
+  return (
+    <div className="flex h-9 items-center justify-center px-medium text-body-medium text-on-surface-variant">
+      {children}
+    </div>
+  )
 }
 
 export {
   MenuEmptyRow,
+  MenuHighlight,
   MenuRowContent,
   MenuTick,
   menuIndicatorClass,

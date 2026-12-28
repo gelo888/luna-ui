@@ -20,6 +20,7 @@ describe("showcase registry", () => {
       "card",
       "container",
       "menu",
+      "search",
     ])
   })
 

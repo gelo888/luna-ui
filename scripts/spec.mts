@@ -263,6 +263,53 @@ function pageText(): string[] {
   return ["## Documentation text on the page", "", joined.length > 9000 ? `${joined.slice(0, 9000)}\n… (truncated)` : joined, ""]
 }
 
+// --- example frames ---------------------------------------------------------
+
+/**
+ * What the page itself shows besides its component sets: frames such as "States", "Sizes" or "Behavior",
+ * as an outline of their labels and the components they place. Docs and the overview are skipped (the page
+ * text covers them). Use it to find states and behavior the component sets do not hold, then read the
+ * instances it names with --only or --internal.
+ */
+function pageExamples(): string[] {
+  const lines: string[] = []
+  const skip = /^(overview|do \/ don't|do|don't|luna 2\.1|\._?frame header|frame title)$/i
+  const label = (n: Node) => n.name.replace(/\s+/g, " ").trim()
+  const walk = (n: Node, depth: number) => {
+    for (const c of kids(ix, n)) {
+      if (c.type === "SYMBOL" || (c.type === "FRAME" && c.isStateGroup)) continue
+      const name = label(c)
+      if (skip.test(name) || /overview$/i.test(name)) continue
+      const hidden = c.visible === false ? " (hidden)" : ""
+      if (c.type === "TEXT") {
+        const t = String(c.textData?.characters ?? "").replace(/\s+/g, " ").trim()
+        if (t && t.length <= 60) lines.push(`${"  ".repeat(depth)}- "${t}"${hidden}`)
+      } else if (c.type === "INSTANCE") {
+        lines.push(`${"  ".repeat(depth)}- ${name}${hidden}`)
+      } else if (/^frame( \d+)?$/i.test(name)) {
+        // Figma's anonymous wrappers add nothing: list what is inside at the same depth.
+        walk(c, depth)
+      } else if (depth < 8) {
+        const before = lines.length
+        lines.push(`${"  ".repeat(depth)}- ${name}`)
+        walk(c, depth + 1)
+        // Drop frames that held nothing worth listing.
+        if (lines.length === before + 1) lines.pop()
+      }
+    }
+  }
+  walk(page, 0)
+  if (!lines.length) return []
+  const shown = lines.slice(0, 150)
+  return [
+    "## Example frames on the page (states, sizes and behavior the page shows; instances name the component used)",
+    "",
+    ...shown,
+    ...(lines.length > shown.length ? [`… (${lines.length - shown.length} more lines)`] : []),
+    "",
+  ]
+}
+
 // --- assemble ---------------------------------------------------------------
 
 let sets = collectComponents(ix, page)
@@ -292,6 +339,7 @@ const doc = [
   "",
   ...body,
   ...tokenTable(ix),
+  ...pageExamples(),
   ...pageText(),
 ].join("\n")
 
