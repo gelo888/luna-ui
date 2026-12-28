@@ -133,8 +133,36 @@ export const components: ShowcaseComponent[] = [
     figmaSets: [{ name: "Switch", props: [{ name: "Condition", values: ["Off", "On"] }, state()] }],
     status: "planned",
   },
-  { slug: "input", name: "Input", figmaPage: "Input",
-    figmaNodeId: "461865-5570", figmaSets: [], status: "planned" },
+  {
+    slug: "input",
+    name: "Input",
+    figmaPage: "Input",
+    figmaNodeId: "461865-5570",
+    figmaSets: [
+      {
+        name: "_Field (internal)",
+        props: [
+          {
+            name: "State",
+            values: ["Default", "Hover", "Focus", "Error", "Error + Focus", "Success", "Disabled", "Read-only"],
+          },
+          { name: "Filled", values: ["True", "False"] },
+        ],
+      },
+    ],
+    notes: [
+      "Figma's public text input (L2-Text-Input) is one internal `_Field` instance, so there is no separate label or message component. luna-ui's Input renders the floating label, helper text, error and success message itself, through props.",
+      "Not included yet: Count input, Password, Search and Text area (separate components), the helper icon beside the label (needs Tooltip), the clear button (Figma's docs say it is not available on text inputs), and `_Field-Small`, the 32px internal field with no label.",
+      "Formatted input has no component in Figma. It is a text input with a mask, which luna-ui can add later as a behavior.",
+      "Focus is a 3px inside border, not the offset ring Buttons use, and the content does not shift.",
+      "The label sits inside the field at 14px and floats onto the top border at 12px once the field is focused or filled. The placeholder only appears while focused.",
+      "Fluid width between `size/control/min-width` (200px) and `size/control/max-width` (500px). One doc paragraph says 180–640, which contradicts Luna's own tokens.",
+      "Figma reserves room for the messages under the field. luna-ui only renders that space when there is a message, so adding an error moves what is below it.",
+      "Figma's Success state has a green message but no green border or icon, and luna-ui follows that.",
+      "Many text nodes in Figma store stale font sizes, so the text styles were used: body/medium (14/20) for the value and label, label/medium (12/16) for the floated label, and body/small (12/16) for messages.",
+    ],
+    status: "built",
+  },
   { slug: "select", name: "Select", figmaPage: "Dropdown",
     figmaNodeId: "461865-5567", figmaSets: [], status: "planned" },
   { slug: "tabs", name: "Tabs", figmaPage: "Tabs",
