@@ -188,7 +188,7 @@ function Card({
   )
 }
 
-/** Figma's _Skeleton: a 10% overlay fill with a lighter-to-darker highlight sweeping across it. */
+/** Figma's _Skeleton (shared with Table, not exported from luna-ui): a 10% overlay fill with a lighter-to-darker highlight sweeping across it. */
 function Skeleton({ className }: { className?: string }) {
   return (
     <span
@@ -202,5 +202,5 @@ function Skeleton({ className }: { className?: string }) {
   )
 }
 
-export { Card }
+export { Card, Skeleton }
 export type { CardProps }

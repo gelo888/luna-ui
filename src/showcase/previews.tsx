@@ -14,6 +14,7 @@ import { RadioPreview } from "./previews/radio"
 import { SearchPreview } from "./previews/search"
 import { SelectPreview } from "./previews/select"
 import { SwitchPreview } from "./previews/switch"
+import { TablePreview } from "./previews/table"
 import { TooltipPreview } from "./previews/tooltip"
 
 /** Live examples for components that are built, keyed by registry slug. */
@@ -34,5 +35,6 @@ export const previews: Record<string, React.ComponentType> = {
   search: SearchPreview,
   select: SelectPreview,
   switch: SwitchPreview,
+  table: TablePreview,
   tooltip: TooltipPreview,
 }

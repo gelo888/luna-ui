@@ -321,5 +321,6 @@ function Chip(props: ChipProps) {
   )
 }
 
-export { Chip }
+// Dot, SeverityShape and statusDot are shared with Table's indicators (internal, not exported from luna-ui).
+export { Chip, Dot, SeverityShape, statusDot }
 export type { ChipProps, CategoryTone, StatusTone, SeverityTone, ScoreTone }
