@@ -12,10 +12,13 @@ export type ShowcaseComponent = {
   figmaNodeId: string
   /** Public `L2-` component sets on that page, and the variant properties Figma gives them. */
   figmaSets: { name: string; props: FigmaProp[] }[]
+  /** Where luna-ui differs from Figma, or where Figma was ambiguous. */
+  notes?: string[]
   status: "planned" | "built"
 }
 
 const state = (...values: string[]): FigmaProp => ({ name: "State", values })
+const size: FigmaProp = { name: "Size", values: ["Default", "Small"] }
 
 // The v1 slice. Figma data below comes from the decoded .fig file; an empty
 // `figmaSets` means it still has to be read from Figma before building.
@@ -27,20 +30,46 @@ export const components: ShowcaseComponent[] = [
     figmaNodeId: "60811-53419",
     figmaSets: [
       {
-        name: "Button_Primary",
+        name: "L2-Button_Primary",
         props: [
-          { name: "Dropdown", values: [] },
-          { name: "Icon", values: [] },
-          { name: "Size", values: [] },
+          size,
           state("Default", "Hover", "Pressed", "Disabled", "Loading", "Focus"),
+          { name: "Icon", values: ["True", "False"] },
+          { name: "Dropdown", values: ["True", "False"] },
         ],
       },
-      { name: "Button_Secondary", props: [state("Default", "Hover", "Pressed", "Disabled", "Focus")] },
-      { name: "Button_Tertiary", props: [state("Default", "Hover", "Pressed", "Disabled", "Focus")] },
-      { name: "Button_Destructive", props: [{ name: "Size", values: [] }, state()] },
-      { name: "Button_Icon", props: [{ name: "Size", values: [] }, state()] },
+      {
+        name: "L2-Button_Secondary",
+        props: [
+          size,
+          state("Default", "Hover", "Pressed", "Disabled", "Focus"),
+          { name: "Icon", values: ["True", "False"] },
+          { name: "Dropdown", values: ["True", "False"] },
+        ],
+      },
+      {
+        name: "L2-Button_Tertiary",
+        props: [
+          size,
+          state("Default", "Hover", "Pressed", "Disabled", "Focus"),
+          { name: "Icon", values: ["True", "False"] },
+          { name: "Dropdown", values: ["True", "False"] },
+        ],
+      },
+      { name: "L2-Button_Destructive", props: [size, state("Default", "Hover", "Pressed", "Disabled", "Loading", "Focus")] },
+      { name: "L2-Button_Icon", props: [size, state("Default", "Hover", "Pressed", "Disabled", "Focus")] },
     ],
-    status: "planned",
+    notes: [
+      "Figma names the sizes Default (32px) and Small (24px); there is no medium or large.",
+      "Loading is only designed for Primary and Destructive, so the prop is not accepted on the other variants.",
+      "Figma's Icon property becomes an icon passed as a child, and Dropdown becomes the `dropdown` prop.",
+      "Figma has no text-only Tertiary and only one Focus variant per set. Focus is applied to every variant.",
+      "Figma's focus ring is 2px outside the button; the icon-only ring has no offset and a 6px radius, which uses the legacy `radius/*` scale, so luna-ui rounds it to 8px.",
+      "Small icon-only is 30px square in Figma (not 24px). The 40px hit target from the Figma docs is approximated with a 4px invisible margin.",
+      "Disabled Destructive is neutral grey in Figma, not a faded red.",
+      "Figma stores no transition durations; hover and press change instantly.",
+    ],
+    status: "built",
   },
   {
     slug: "badge",

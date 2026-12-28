@@ -31,7 +31,8 @@ The `.fig` file is git-ignored (58 MB). It is the design source and must be in t
 
 ## Known gaps and next steps
 
-- `src/components/ui/button.tsx` is still shadcn's and uses removed token names. Rewrite it first, as Primary, Secondary, Tertiary, Destructive and Icon.
-- Several Figma variant values in the registry are empty (for example Button Size) and must be read from Figma before building each component.
+- Built: Button (needs your visual comparison against Figma). The other 11 are `planned` in the registry.
+- Several Figma variant values in the registry are empty and must be read from Figma before building each component. For Button, the spec was extracted from the `.fig` file by decoding the node tree and following variable bindings; reuse that approach.
+- Components list where they differ from Figma in `notes` in `src/showcase/registry.ts`, shown on each Showcase page.
 - Each component gets a hand-written Showcase page: live example per variant, a link to its Figma page, and a manual comparison against Figma.
 - Before the npm package: drop the `shadcn` runtime dependency (`shadcn/tailwind.css` import), and keep the `cn` dependency in mind.

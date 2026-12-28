@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
+import { previews } from "@/showcase/previews"
 import { components, figmaPageUrl, getComponent } from "@/showcase/registry"
 
 export function generateStaticParams() {
@@ -22,6 +23,7 @@ async function ComponentDetails({ params }: { params: Params }) {
   const { slug } = await params
   const component = getComponent(slug)
   if (!component) notFound()
+  const Preview = previews[component.slug]
 
   return (
     <div className="space-y-10">
@@ -46,9 +48,15 @@ async function ComponentDetails({ params }: { params: Params }) {
 
       <section className="space-y-3">
         <h2 className="text-title-large">Preview</h2>
-        <div className="flex min-h-40 items-center justify-center rounded-md border border-dashed text-body-medium text-on-surface-variant">
-          Not built yet.
-        </div>
+        {Preview ? (
+          <div className="rounded-md border bg-surface-container-low p-6">
+            <Preview />
+          </div>
+        ) : (
+          <div className="flex min-h-40 items-center justify-center rounded-md border border-dashed text-body-medium text-on-surface-variant">
+            Not built yet.
+          </div>
+        )}
       </section>
 
       <section className="space-y-3">
@@ -83,6 +91,17 @@ async function ComponentDetails({ params }: { params: Params }) {
           ))
         )}
       </section>
+
+      {component.notes && (
+        <section className="space-y-3">
+          <h2 className="text-title-large">Notes on Figma</h2>
+          <ul className="list-disc space-y-1 pl-5 text-body-medium text-on-surface-variant">
+            {component.notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }
