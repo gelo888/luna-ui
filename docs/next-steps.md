@@ -4,7 +4,19 @@ Plan for the next session. `CLAUDE.md` loads automatically and holds the settled
 
 ## Paste this to start the session
 
-> Read `docs/next-steps.md`, then start on Checkbox with the `luna-component` skill. This is the first real use of `pnpm spec` and the skill, so tell me at the end how many tokens the spec step took and what was awkward about the workflow.
+```
+Read CLAUDE.md and docs/next-steps.md, then build Checkbox with the luna-component skill.
+
+This is the first real use of `pnpm spec` and the skill, so I want it to be a fair test:
+- Get the spec with `pnpm spec Checkbox` and read the file in parts. Don't start a sub-agent to read Figma.
+- Ask me the scope questions in one round, with a recommended answer for each, before you write code.
+- I commit myself, so give me the git commands and don't run `git commit`.
+
+At the end, tell me:
+1. How many tokens the spec step cost.
+2. Anything in `pnpm spec` or the skill that was missing, wrong or awkward.
+3. What you changed in the script or the skill because of it.
+```
 
 ## State at the end of the last session
 
