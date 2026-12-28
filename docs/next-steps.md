@@ -24,10 +24,10 @@ At the end, tell me:
 - Built and committed: **Checkbox**, checked in the browser, with the Disabled state dimming the label and description as Figma does.
 - Built and committed, checked in the browser: **Radio** and **Switch**. Switch's thumb slide and eased track are luna-ui's own motion.
 - Built, not yet compared with Figma by hand: **Card** (added on request, outside the first slice of 12): `Card` with `variant` card or list-card, `interactive`, `selected`, `loading`, and `CardList` for drag-to-reorder. Stats card, Nested and Collapsed/Expanded are left for later.
-- Built, not yet checked: **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
+- Built, not yet checked: **Select** (from the Dropdown and Menu pages), **Container** (added on request: filled or surface, nested automatically, collapsible) and **Tooltip** (wraps one element, `content` and `side`).
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 130 tests, `pnpm build`.
-- Still to build (5 of the first slice): Select, Tabs, Popover, Modal, Message.
+- All checks passed: typecheck, lint, 151 tests, `pnpm build`.
+- Still to build (4 of the first slice): Tabs, Popover, Modal, Message.
 - Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
 
 ## 1. Try the new workflow on Checkbox
@@ -57,7 +57,7 @@ Expected scope questions for Checkbox: whether the label is part of the componen
 
 Base UI has primitives for all of these (`checkbox`, `radio`, `switch`, `tooltip`, `popover`, `tabs`, `dialog` and `alert-dialog`, `select`). Check `node_modules/@base-ui/react/docs/react/components/` before building. For form controls, prefer `Field` so labels and messages are wired for accessibility, as Input does.
 
-Select: the page "Dropdown" (461865-5567) exists, but "Select" could also mean one of its neighbours: Pick list (448813-71), Cascade select (454253-71), Autocomplete (460360-15099) or Menu (455007-8723). Run `pnpm spec Dropdown` and ask which of them is meant before building.
+Select is built from the Dropdown and Menu pages. Pick list (448813-71), Cascade select (454253-71) and Autocomplete (460360-15099) are separate and still to do if wanted.
 
 ## 3. After each component
 

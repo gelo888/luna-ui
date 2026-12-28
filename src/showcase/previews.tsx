@@ -5,6 +5,7 @@ import { CheckboxPreview } from "./previews/checkbox"
 import { ContainerPreview } from "./previews/container"
 import { InputPreview } from "./previews/input"
 import { RadioPreview } from "./previews/radio"
+import { SelectPreview } from "./previews/select"
 import { SwitchPreview } from "./previews/switch"
 import { TooltipPreview } from "./previews/tooltip"
 
@@ -17,6 +18,7 @@ export const previews: Record<string, React.ComponentType> = {
   container: ContainerPreview,
   input: InputPreview,
   radio: RadioPreview,
+  select: SelectPreview,
   switch: SwitchPreview,
   tooltip: TooltipPreview,
 }
