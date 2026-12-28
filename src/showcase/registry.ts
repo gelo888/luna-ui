@@ -155,8 +155,23 @@ export const components: ShowcaseComponent[] = [
     name: "Switch",
     figmaPage: "Switch",
     figmaNodeId: "460360-15103",
-    figmaSets: [{ name: "Switch", props: [{ name: "Condition", values: ["Off", "On"] }, state()] }],
-    status: "planned",
+    figmaSets: [
+      {
+        name: "L2-Switch",
+        props: [{ name: "Condition", values: ["Off", "On"] }, state("Default", "Hover", "Disabled", "Pressed")],
+      },
+    ],
+    notes: [
+      "One set with eight variants. Condition is Base UI's checked state, State is CSS and ARIA only, including Pressed (`:active`). Label and Description are Figma's boolean properties; luna-ui takes `label` (required, as Figma's docs say never to use a switch without one) and an optional `description`, like Checkbox and Radio.",
+      "Figma's Pressed variants also drop the label and description. luna-ui treats that as an artefact and keeps them.",
+      "Figma has no Focus variant. luna-ui uses Button's ring (2px solid primary, 2px offset) around the track. Confirm against design.",
+      "The label uses Figma's text style, label/large (14/20 Medium). The description's node stores 12/16 while its style says body/medium (14/20), so luna-ui follows the stored numbers: body/small, as in Checkbox and Radio.",
+      "The track is 36x20 and the thumb is 14px. The spec does not print the thumb's position, so luna-ui assumes 3px from the track's edge (centered vertically), the same size when pressed, and a 150ms ease-out animation that is luna-ui's own, because Figma has no motion spec. It slides the thumb and eases the track's fill, stroke and the 2px hover stroke; the halo and state layer appear at once. It is turned off for `prefers-reduced-motion`.",
+      "Hover and Pressed: the stroke goes from 1.5px to 2px, drawn as an inset shadow so the thumb does not shift (on-surface when off). An on-switch also gets Figma's `halo`, a 2px primary-container ring 1px outside the track, and a state layer over the track and thumb: primary-hover (10% black) on hover, primary-pressed (20% black) when pressed. An off-switch fills with surface-container-high-hover when pressed.",
+      "Disabled: no opacity on the track. The off track becomes surface-container-low with an outline-variant stroke and thumb; the on track becomes surface-container-highest. The label and description are dimmed to 0.6.",
+      "Not included yet: the info icon (needs Tooltip). Figma's \"3 of 5\" count for a switch that controls a group is page content, not part of the component.",
+    ],
+    status: "built",
   },
   {
     slug: "input",

@@ -22,11 +22,11 @@ At the end, tell me:
 
 - Built and committed: **Button**, **Badge**, **Input**, each with tests, a Showcase page and Figma notes.
 - Built and committed: **Checkbox**, checked in the browser. Its Disabled state was corrected after the commit to also dim the label and description (uncommitted).
-- Built, not yet compared with Figma by hand: **Radio** (`RadioGroup` plus `Radio`, same props as Checkbox).
+- Built, not yet compared with Figma by hand: **Radio** (`RadioGroup` plus `Radio`, same props as Checkbox) and **Switch** (same props, plus Pressed).
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 76 tests, `pnpm build`.
-- Still to build (7 of the first slice): Switch, Select, Tabs, Tooltip, Popover, Modal, Message.
-- Checkbox and Radio duplicate the same layout (`Field` > `Field.Label` group, `label` and `description`, 0.6 disabled dimming, halo, focus ring). The agreed plan is to extract the shared part after Switch, when there are three examples.
+- All checks passed: typecheck, lint, 85 tests, `pnpm build`.
+- Still to build (6 of the first slice): Select, Tabs, Tooltip, Popover, Modal, Message.
+- Checkbox, Radio and Switch share `src/components/ui/control-field.tsx` for the label row and description. The halo, focus ring and hover classes are still repeated in each, because their geometry differs.
 
 ## 1. Try the new workflow on Checkbox
 
