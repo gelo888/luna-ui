@@ -111,11 +111,21 @@ export const components: ShowcaseComponent[] = [
     figmaNodeId: "461865-5566",
     figmaSets: [
       {
-        name: "Checkbox",
-        props: [{ name: "Condition", values: ["Unchecked", "Checked", "Indeterminate"] }, state()],
+        name: "L2-Checkbox",
+        props: [{ name: "Condition", values: ["Unchecked", "Checked", "Indeterminate"] }, state("Default", "Hover", "Disabled")],
       },
     ],
-    status: "planned",
+    notes: [
+      "One set with nine variants. Condition is `checked` plus an `indeterminate` prop (Base UI has no `checked=\"indeterminate\"`). State is CSS and ARIA only. Label and Description are Figma's boolean properties; luna-ui takes `label` (required, as Figma's docs say never to use a checkbox without one) and an optional `description`.",
+      "Figma has no Focus variant. luna-ui uses Button's ring (2px solid primary, 2px offset) around the box. Confirm against design.",
+      "The label and description text nodes store other numbers than their text style (body/medium for both). luna-ui follows the stored numbers: label/large (14/20 Medium) for the label and body/small (12/16 Regular) for the description. The stored description letter spacing is 0.4px, but body/small is 0px.",
+      "Hover: the stroke goes from 1.5px to 2px (on-surface when unchecked). Checked and indeterminate also get Figma's `halo`, a 2px primary-container ring 1px outside the box. Hovering the label counts as hovering the box.",
+      "Disabled: only the box is dimmed (opacity 0.6, and the unchecked fill becomes surface-container-low). The label and description keep full strength, as in Figma.",
+      "The check mark is Figma's own 9x7 vector, drawn inline, not a Lucide icon. The dash is an 8x2 rectangle.",
+      "Not included yet: the info icon (needs Tooltip), and a checkbox group (Base UI's `CheckboxGroup`) with its error message.",
+      "In Dark mode `color/primary` and `color/primary/container` are the same value (#9dafda), so the hover halo shows as a 1px gap and a ring of the fill colour.",
+    ],
+    status: "built",
   },
   {
     slug: "radio",
