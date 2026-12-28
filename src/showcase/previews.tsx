@@ -5,6 +5,7 @@ import { CheckboxPreview } from "./previews/checkbox"
 import { ContainerPreview } from "./previews/container"
 import { InputPreview } from "./previews/input"
 import { MenuPreview } from "./previews/menu"
+import { PaginatorPreview } from "./previews/paginator"
 import { RadioPreview } from "./previews/radio"
 import { SearchPreview } from "./previews/search"
 import { SelectPreview } from "./previews/select"
@@ -20,6 +21,7 @@ export const previews: Record<string, React.ComponentType> = {
   container: ContainerPreview,
   input: InputPreview,
   menu: MenuPreview,
+  paginator: PaginatorPreview,
   radio: RadioPreview,
   search: SearchPreview,
   select: SelectPreview,

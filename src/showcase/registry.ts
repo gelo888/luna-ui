@@ -371,6 +371,32 @@ export const components: ShowcaseComponent[] = [
     ],
     status: "built",
   },
+  {
+    slug: "paginator",
+    name: "Paginator",
+    figmaPage: "Paginator",
+    figmaNodeId: "455153-2",
+    figmaSets: [
+      {
+        name: "L2-Paginator",
+        props: [
+          { name: "Form", values: ["Default", "Basic"] },
+          { name: "Page", values: ["First", "Mid", "Last", "Single"] },
+        ],
+      },
+    ],
+    notes: [
+      "Not one of the first slice's 12 components: added on request, after Search. Figma's Paginator page has one public set, `L2-Paginator` (Form Default or Basic, Page First, Mid, Last or Single), and two internal parts: `_Paginator Nav` (Direction Previous, Next, First or Last; State Default or Disabled) and `_Paginator Page Size`. It is the table footer; the Pick list uses the same Default form.",
+      "The component owns the page maths, as chosen: `total`, `page` (from 1; or `defaultPage`), `pageSize` (or `defaultPageSize`, 250), `onPageChange` and `onPageSizeChange`. It writes the range (`1–250 of 630`), turns off first and previous on page 1 and next and last on the last page, and shows a page past the end as the last one when the total shrinks. Figma's Page property (First, Mid, Last, Single) is therefore not a prop: it follows from the numbers, and every combination is in the tests and the preview. Choosing a size goes back to page 1, as the docs ask, through `onPageChange(1)` (not called when already on page 1). The docs also ask to go back to page 1 when a filter or search changes; that is the screen's job, because the Paginator does not see them.",
+      '`variant="default"` or `"basic"` is Figma\'s Form. Basic has no page-size chip and puts the pager at the end; Figma\'s docs call it the same component with two slots empty, not a second component. Its page size is fixed by the host (the docs say 150 in a panel, modal, flyout, card or widget; 250 when the paginator owns the page), so Basic needs `pageSize` or its default.',
+      "The Items per page chip is Base UI Select with Figma's look: 28px high, a 1px `outline/variant` border, `corner/extra-small`, 8px side padding, the value and a 16px arrow in `on-surface`. The menu is Select's panel and rows (shared `menu-parts.tsx`) and opens upward, because the bar sits at the bottom of a screen, flipping if there is no room. Options default to 50, 100, 250 and 500 (the docs); a Pick list passes `pageSizeOptions` of 50, 100, 150 and 250. The chip is named by its visible \"Items per page:\" text. In development a `pageSize` that is not among the options logs an error. Figma gives the chip no Hover or Open state; luna-ui uses `surface/state/hover` for both, and Button's focus ring.",
+      "The four navigation buttons are 24px round buttons with a 16px glyph (Lucide's chevrons, and the chevron with a bar for first and last; Figma uses Material's keyboard_arrow and first_page). Enabled is `on-surface`; Disabled is a real `disabled` attribute, as the docs ask, with `on-surface/variant` at 45% opacity (the opacity is set on the node in Figma, over a variant-colored glyph). Figma designs only those two states; Hover (`surface/state/hover`) and Pressed (`surface/state/selected`) are luna-ui's own, and Focus is Button's ring. Each has an `aria-label`, in `labels`.",
+      "Focus: a native disabled button cannot keep focus, so pressing Next on the second to last page would drop keyboard focus to the page. When the pressed button turns off at the end of the range, focus moves to the button for the opposite direction (Next to Previous, Previous to Next, and the same for Last and First). Figma and its docs say nothing about this.",
+      "Text: Figma's text styles say body/medium (14/20), while the docs say body/small; the style and the tokens win. Text is `on-surface/variant`, as drawn. The range is a polite live region so a page change is announced; Figma does not say so for the range (it does for the selection count, below). The strings are in one `labels` prop (`navigation`, `itemsPerPage`, `first`, `previous`, `next`, `last`, and `range(from, to, total)`), all optional with English defaults, as chosen. The bar is `<nav>`, 48px high, as wide as its container (Figma draws 820px), `surface/chrome` with a 1px `outline/variant` top border and 16px side padding. Numbers are not formatted with separators.",
+      "Not included: Figma's `Results`, `Selection` and `Selection count` component properties on `L2-Paginator`. The set's description says the selection count is aria-live and hidden at zero, while the docs say not to add a results or selection count to the bar because the table toolbar already shows them, and neither is drawn in any variant. No first/last jump beyond the four buttons and no numbered pages, as the docs say.",
+    ],
+    status: "built",
+  },
 ]
 
 export function figmaPageUrl(component: ShowcaseComponent): string {

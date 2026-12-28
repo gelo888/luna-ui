@@ -21,6 +21,7 @@ describe("showcase registry", () => {
       "container",
       "menu",
       "search",
+      "paginator",
     ])
   })
 
