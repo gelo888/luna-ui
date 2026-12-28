@@ -25,6 +25,8 @@ How to read it:
 - Only `L2-` sets are public. `_` sets are internal, `.` sets are hidden or legacy. Internal state groups (like `_Field`) still matter, because public components can be built from them.
 - The page's documentation text is at the end. Figma's docs sometimes contradict its tokens (for example a width range). Tokens win; record the contradiction in the registry notes.
 
+After you change the script, regenerate the spec and re-read all of it, not only the part you fixed. Checkbox's Disabled diffs were read before the toggled label was expanded, and the missing label dimming then went into a scope question as fact.
+
 If the script misses something, extend `scripts/lib/figma-tree.mts`; do not start a fresh extraction.
 
 ## 2. Ask the scope questions (one round, with recommended answers)
@@ -60,6 +62,7 @@ Conventions:
 - Hover and pressed overlays on a filled button are a second translucent fill. Paint them as `bg-[linear-gradient(var(--color-x),var(--color-x))]` over the base color.
 - Focus rings differ per component. Button is 2px outside with a 2px gap. Input is a 3px inside border. Read the spec for each one.
 - Form controls: `Field.Root` > `Field.Label` wrapping the Base UI control and the label text, then `Field.Description`. Make the label a Tailwind `group` so hovering the label drives the control's hover style.
+- Radio groups: `Field.Root` > Base UI `RadioGroup`, and each radio is a `Field.Item` (not a `Field.Root`) with its `Field.Label` and `Field.Description`. The label and description get `data-disabled` from the field, so `group-data-disabled/x:` and `data-disabled:` work for dimming them.
 - Base UI Checkbox: indeterminate is a boolean `indeterminate` prop, not `checked="indeterminate"`. An indeterminate box has `data-indeterminate` and neither `data-checked` nor `data-unchecked`. Probe the attributes of each state before writing the selectors.
 - `not-data-disabled:` and `not-data-unchecked:` work in Tailwind v4 and stack with `group-hover/x:` and `after:`. An outside stroke on a Figma node (like Checkbox's halo) is an `after:` pseudo-element with `-inset-[n]`, a border and a radius that is the Figma radius plus the stroke.
 - `pnpm spec` does not print x/y of an `ABSOLUTE` node, so its position is a guess (Checkbox's halo was assumed centered). Say so in the registry notes.

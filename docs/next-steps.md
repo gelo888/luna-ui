@@ -21,11 +21,12 @@ At the end, tell me:
 ## State at the end of the last session
 
 - Built and committed: **Button**, **Badge**, **Input**, each with tests, a Showcase page and Figma notes.
-- Built, not yet compared with Figma by hand: **Checkbox** (`label` and `description` props, `indeterminate` boolean, focus ring borrowed from Button, no info icon).
+- Built and committed: **Checkbox**, checked in the browser. Its Disabled state was corrected after the commit to also dim the label and description (uncommitted).
+- Built, not yet compared with Figma by hand: **Radio** (`RadioGroup` plus `Radio`, same props as Checkbox).
 - Built and committed tooling: `pnpm tokens` (generates `src/styles/tokens.css`), `pnpm spec <page>` (compact Figma spec), and the `luna-component` skill. `pnpm spec` now expands nodes that a boolean property (Label, Icon...) can show; before, they were collapsed.
-- All checks passed: typecheck, lint, 64 tests, `pnpm build`.
-- Still to build (8 of the first slice): Radio, Switch, Select, Tabs, Tooltip, Popover, Modal, Message.
-- Radio and Switch will most likely share Checkbox's structure (`Field.Root` > `Field.Label` group, `label` and `description`). Ask whether to extract the shared bits only once Radio is built.
+- All checks passed: typecheck, lint, 76 tests, `pnpm build`.
+- Still to build (7 of the first slice): Switch, Select, Tabs, Tooltip, Popover, Modal, Message.
+- Checkbox and Radio duplicate the same layout (`Field` > `Field.Label` group, `label` and `description`, 0.6 disabled dimming, halo, focus ring). The agreed plan is to extract the shared part after Switch, when there are three examples.
 
 ## 1. Try the new workflow on Checkbox
 
