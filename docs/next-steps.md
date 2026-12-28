@@ -52,10 +52,9 @@ Select: the page "Dropdown" (461865-5567) exists, but "Select" could also mean o
 
 Do these when they fit, not first:
 
-1. Ask the user to confirm on screen: the Button label weight (after removing `antialiased`), and how Badge and Input look in Light and Dark.
-2. Input: decide whether to reserve space for messages, as Figma does.
-3. Once Tooltip exists, add Input's helper icon.
-4. Registry formatting: the Input, Select, Tabs and Tooltip entries in `src/showcase/registry.ts` have awkward line breaks. A Prettier config would fix it.
+1. Input: decide whether to reserve space for messages, as Figma does.
+2. Once Tooltip exists, add Input's helper icon.
+3. Registry formatting: the Input, Select, Tabs and Tooltip entries in `src/showcase/registry.ts` have awkward line breaks. A Prettier config would fix it.
 
 ## 5. After the first slice
 

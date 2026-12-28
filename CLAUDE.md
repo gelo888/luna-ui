@@ -40,7 +40,7 @@ The `.fig` file is git-ignored (58 MB). It is the design source and must be in t
 
 ## Open items
 
-- The user compares each built component against Figma by hand. Confirmed so far: the Button focus ring. Not yet confirmed: the Button label weight after removing `antialiased`, the Badge and Input appearance.
+- The user compares each built component against Figma by hand. Confirmed so far: Button (focus ring and label weight), Badge and Input. Each new component needs the same check.
 - Input reserves no space for messages, while Figma does; ask whether to reserve it.
 - Tailwind's default type scale (`text-sm`) is still available; Luna's styles are `text-body-medium` and so on.
 - Before the npm package: drop the `shadcn` runtime dependency (the `shadcn/tailwind.css` import), and keep the `cn` dependency in mind.
